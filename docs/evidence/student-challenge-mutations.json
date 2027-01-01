@@ -1,20 +1,20 @@
 {
-  "recordedAt": "2027-01-01T01:04:40.039Z",
-  "baselinePassed": 6,
+  "recordedAt": "2027-01-01T02:46:52.531Z",
+  "baselinePassed": 8,
   "baselineBuildPassed": true,
   "baselineBundle": {
-    "file": "challenge-kit-D3RrYti6.js index-KT9HWEbX.js runtime-c1tNdsrP.js student-challenge-DboD0lYe.js",
-    "sha256": "0717d001abba77de45e6215b6572e0cc491a40f5f34e98077fc46117e2fd4a9a"
+    "file": "challenge-kit-D3RrYti6.js index-C2gA6wrH.js runtime-c1tNdsrP.js student-challenge-ChzXM8b9.js",
+    "sha256": "7156582af4e42c7f5bab0d922c16705ac35d6be2aeae85d9448a80652b2e1613"
   },
   "validationCommand": "npm run build",
   "sources": {
-    "src/challenge/distinguish-game.ts": "f2fed3f4dfb49e20cdf2ab4f8c66e853cdad497baf2aa551eab267c22fca5c3d"
+    "src/challenge/distinguish-game.ts": "d835bfe2bda7a97cb3da2184c63dc059059420adc27277fc86e9d95a733461d6"
   },
   "testsSha256": {
-    "src/challenge/distinguish-game.test.ts": "504fc1a72b6f3d3502d964b1443f5b5bef519653e5bac9d297e841d5cb255b8b",
+    "src/challenge/distinguish-game.test.ts": "d264eacc3c395ab573899c946ce724097965096ae5a266f5d4c49a168b189e16",
     "src/challenge/fixtures.test.ts": "043aeec82ddb2e8a38405c1dfe023b2df2b8a29a09a036a85a049e9da125b2cd"
   },
-  "runnerSha256": "cc0655af0bc7f9652f5540b3a7e008effa5bac6d5f8efd4bd4686ca9f044dc1b",
+  "runnerSha256": "f5ac2e7e41f469dd71300ab197347ee0b556ab5a7cf83863f7581d0067907c40",
   "sharedRunner": {
     "resolved": "git+https://github.com/systemslibrarian/crypto-lab-hidden-bit.git#b70969fc88ded0ca8c983a9d1874f720072fbbd8",
     "integrity": "sha512-5S1yDr3Xif6/Ps52uUXmHxkPPZN7HIDRRDOT/iXcAAL0mqEoVEHqjWgyUPlIXJ76ZjORxd5aqcA3pzFp/V/Ozg=="
@@ -24,7 +24,7 @@
       "name": "inverted scorer",
       "owner": "The advantage-lens Challenge the worked program wins exactly as predicted: the Helstrom value on every exercise",
       "failureMessages": [
-        "AssertionError: pure-pair: expected 0.7085533905932739 to be less than 0.005\n    at /tmp/advantage-lens-challenge-mutations-Acp7VF/src/challenge/distinguish-game.test.ts:55:94\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async file:///home/claude/crypto-lab-advantage-lens/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
+        "AssertionError: pure-pair: expected 0.7085533905932739 to be less than 0.005\n    at /tmp/advantage-lens-challenge-mutations-GhCQ5P/src/challenge/distinguish-game.test.ts:56:94\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async file:///home/claude/crypto-lab-advantage-lens/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
       ],
       "otherFailures": [
         "The advantage-lens Challenge the z-axis control wins exactly as predicted, below the ceiling wherever the states differ",
@@ -34,12 +34,12 @@
       "typecheckPassed": true,
       "buildPassed": true,
       "productionBundle": {
-        "file": "challenge-kit-D3RrYti6.js index-DMxh8Uou.js runtime-c1tNdsrP.js student-challenge-DODNijC7.js",
-        "sha256": "ee330bf25c8c798978d25a1da5c11e3a3448a5d9c85b17b3c3de104c2dce3348"
+        "file": "challenge-kit-D3RrYti6.js index-i3fPPOlL.js runtime-c1tNdsrP.js student-challenge-yCa3fJs-.js",
+        "sha256": "ae184cec18f782df897338a65ca3e77a18767692da430fafc7731ddae62924ab"
       },
       "productionBundleChanged": true,
       "mutatedSha256": {
-        "src/challenge/distinguish-game.ts": "d1f925ffae8da988868f92b164f078cc213de1eea39e3ab93a30d4c54b746434"
+        "src/challenge/distinguish-game.ts": "28e513d424acebb496ee2ae8c9694e345eb60c5ccb37d338d8d31c03512082b9"
       },
       "killed": true
     },
@@ -47,7 +47,7 @@
       "name": "the bit ignores the prior",
       "owner": "The advantage-lens Challenge the worked program wins exactly as predicted: the Helstrom value on every exercise",
       "failureMessages": [
-        "AssertionError: tilted-prior: expected 0.07778470752104705 to be less than 0.005\n    at /tmp/advantage-lens-challenge-mutations-Acp7VF/src/challenge/distinguish-game.test.ts:55:94\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async file:///home/claude/crypto-lab-advantage-lens/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
+        "AssertionError: tilted-prior: expected 0.07778470752104705 to be less than 0.005\n    at /tmp/advantage-lens-challenge-mutations-GhCQ5P/src/challenge/distinguish-game.test.ts:56:94\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async file:///home/claude/crypto-lab-advantage-lens/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
       ],
       "otherFailures": [
         "The advantage-lens Challenge the z-axis control wins exactly as predicted, below the ceiling wherever the states differ",
@@ -57,12 +57,12 @@
       "typecheckPassed": true,
       "buildPassed": true,
       "productionBundle": {
-        "file": "challenge-kit-D3RrYti6.js index-BZ7QeKpy.js runtime-c1tNdsrP.js student-challenge-CMFWL36G.js",
-        "sha256": "5bce76b01a883dbb3f1b30b2b1142ef1f77321558cfeb98a0aa5487d949e138f"
+        "file": "challenge-kit-D3RrYti6.js index-HuFtCQjQ.js runtime-c1tNdsrP.js student-challenge-DEUVwspS.js",
+        "sha256": "a5e1c61440df0ad80a56d22fb6a1f5c1a57bb1805521675b68b5713ab537a6d6"
       },
       "productionBundleChanged": true,
       "mutatedSha256": {
-        "src/challenge/distinguish-game.ts": "57f50d75e50ad1f0593cf50be90ff32224171c8a91f14ed9cfb519134d156dec"
+        "src/challenge/distinguish-game.ts": "4b4d13e75561ad5d6a100e9672ee0355702245db0e5e61a8d8f3bea806b33164"
       },
       "killed": true
     },
@@ -70,7 +70,7 @@
       "name": "both bits prepare state 0",
       "owner": "The advantage-lens Challenge the worked program wins exactly as predicted: the Helstrom value on every exercise",
       "failureMessages": [
-        "AssertionError: pure-pair: expected 0.35355339059327395 to be less than 0.005\n    at /tmp/advantage-lens-challenge-mutations-Acp7VF/src/challenge/distinguish-game.test.ts:55:94\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async file:///home/claude/crypto-lab-advantage-lens/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
+        "AssertionError: pure-pair: expected 0.35355339059327395 to be less than 0.005\n    at /tmp/advantage-lens-challenge-mutations-GhCQ5P/src/challenge/distinguish-game.test.ts:56:94\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async file:///home/claude/crypto-lab-advantage-lens/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
       ],
       "otherFailures": [
         "The advantage-lens Challenge the z-axis control wins exactly as predicted, below the ceiling wherever the states differ",
@@ -80,39 +80,20 @@
       "typecheckPassed": true,
       "buildPassed": true,
       "productionBundle": {
-        "file": "challenge-kit-D3RrYti6.js index-BBUCJ9O7.js runtime-c1tNdsrP.js student-challenge-DN0BiQAP.js",
-        "sha256": "ec1d63fddde8919fc8df22c4f33559ee1a6b33956495a73022ac9672518dc407"
+        "file": "challenge-kit-D3RrYti6.js index-CtkOJ2rp.js runtime-c1tNdsrP.js student-challenge-CEHV1MEF.js",
+        "sha256": "86d791c3fe223d108f292ef6e92d1bfefcdae6064abb46b88fbaee3bdd9c0580"
       },
       "productionBundleChanged": true,
       "mutatedSha256": {
-        "src/challenge/distinguish-game.ts": "2c4c83105e850f694bc2870bb5a9025cf6f94b18d67c4535e9463d56a67734ce"
+        "src/challenge/distinguish-game.ts": "1207f7110712e6d31238df12545c73fa714996223edb4297c03ca08ac3eb3144"
       },
       "killed": true
     },
     {
       "name": "the axis is not normalised",
-      "owner": "The advantage-lens Challenge the oracle: setup is the public description, the same in every game; measure answers ±1 by the Born rule",
+      "owner": "The advantage-lens Challenge A2 extreme finite axes are scaled by their largest component first: unit norm and the right direction, where [MAX_VALUE ×3] once became [0, 0, 0]",
       "failureMessages": [
-        "AssertionError: expected 1 to be -1 // Object.is equality\n    at /tmp/advantage-lens-challenge-mutations-Acp7VF/src/challenge/distinguish-game.test.ts:82:53\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async file:///home/claude/crypto-lab-advantage-lens/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
-      ],
-      "otherFailures": [],
-      "typecheckPassed": true,
-      "buildPassed": true,
-      "productionBundle": {
-        "file": "challenge-kit-D3RrYti6.js index-NpDBfBtg.js runtime-c1tNdsrP.js student-challenge-Kwm3r98q.js",
-        "sha256": "d3e02f9a609d92879652e5cdb5606d39f6de6bb915546aaadb2068aa5e111061"
-      },
-      "productionBundleChanged": true,
-      "mutatedSha256": {
-        "src/challenge/distinguish-game.ts": "7c673f39f3772741d81172917ff94e4f167f0665fc35c9f1ec5eb3384006961a"
-      },
-      "killed": true
-    },
-    {
-      "name": "setup reveals the bit by its order",
-      "owner": "The advantage-lens Challenge the oracle: setup is the public description, the same in every game; measure answers ±1 by the Born rule",
-      "failureMessages": [
-        "AssertionError: expected { r0: [ +0, 1, +0 ], …(2) } to deeply equal { r0: [ +0, +0, 1 ], …(2) }\n    at /tmp/advantage-lens-challenge-mutations-Acp7VF/src/challenge/distinguish-game.test.ts:67:43\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async file:///home/claude/crypto-lab-advantage-lens/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
+        "AssertionError: 1.7976931348623157e+308,1.7976931348623157e+308,1.7976931348623157e+308: expected 0.7320508075688772 to be less than 1e-12\n    at /tmp/advantage-lens-challenge-mutations-GhCQ5P/src/challenge/distinguish-game.test.ts:157:65\n    at file:///home/claude/crypto-lab-advantage-lens/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:1695:35\n    at file:///home/claude/crypto-lab-advantage-lens/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:26\n    at file:///home/claude/crypto-lab-advantage-lens/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:3402:20\n    at new Promise (<anonymous>)\n "
       ],
       "otherFailures": [
         "The advantage-lens Challenge the worked program wins exactly as predicted: the Helstrom value on every exercise",
@@ -121,12 +102,74 @@
       "typecheckPassed": true,
       "buildPassed": true,
       "productionBundle": {
-        "file": "challenge-kit-D3RrYti6.js index-B4mMmLWj.js runtime-c1tNdsrP.js student-challenge-DOtxLiTA.js",
-        "sha256": "48eab387be2d87195816b061c2fc7de2f206b70ca4ccdf192b5ea6fafd1c7352"
+        "file": "challenge-kit-D3RrYti6.js index-DLPBuWO0.js runtime-c1tNdsrP.js student-challenge-7Z5XEf1M.js",
+        "sha256": "7725809ec1e7a8207a4a6acce4d5b2c02d1039b5176b2c0dd7be794fede72977"
       },
       "productionBundleChanged": true,
       "mutatedSha256": {
-        "src/challenge/distinguish-game.ts": "a66dc43b25c92ce7a8246141a39e552ae19e2b41a2f9c9fd8cf1eef720f25e6a"
+        "src/challenge/distinguish-game.ts": "f170991782cabfdbe49936e58d1861c0d5fef6dc8b949ddf3e14d9a627777f06"
+      },
+      "killed": true
+    },
+    {
+      "name": "an overflowing axis accepted as [0, 0, 0]",
+      "owner": "The advantage-lens Challenge A2 extreme finite axes are scaled by their largest component first: unit norm and the right direction, where [MAX_VALUE ×3] once became [0, 0, 0]",
+      "failureMessages": [
+        "AssertionError: 1.7976931348623157e+308,1.7976931348623157e+308,1.7976931348623157e+308: expected 1 to be less than 1e-12\n    at /tmp/advantage-lens-challenge-mutations-GhCQ5P/src/challenge/distinguish-game.test.ts:157:65\n    at file:///home/claude/crypto-lab-advantage-lens/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:1695:35\n    at file:///home/claude/crypto-lab-advantage-lens/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:26\n    at file:///home/claude/crypto-lab-advantage-lens/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:3402:20\n    at new Promise (<anonymous>)\n    at runWithCanc"
+      ],
+      "otherFailures": [
+        "shared browser/Python fixtures cases.json: real games, the tape each drew, every axis, Born probability, outcome and result"
+      ],
+      "typecheckPassed": true,
+      "buildPassed": true,
+      "productionBundle": {
+        "file": "challenge-kit-D3RrYti6.js index-CU89zSoX.js runtime-c1tNdsrP.js student-challenge-Cj5pLV-K.js",
+        "sha256": "d31582fd8fb4ca64f890b8333fa9be865b2a0d396a1d2d855f8f1438119828e4"
+      },
+      "productionBundleChanged": true,
+      "mutatedSha256": {
+        "src/challenge/distinguish-game.ts": "f8159b4681adf56254fd7a7bb5acbac4ccf6fcd4a2a386a05aea9507f5ad848b"
+      },
+      "killed": true
+    },
+    {
+      "name": "a tiny nonzero axis refused as zero",
+      "owner": "The advantage-lens Challenge A2 extreme finite axes are scaled by their largest component first: unit norm and the right direction, where [MAX_VALUE ×3] once became [0, 0, 0]",
+      "failureMessages": [
+        "AssertionError: 5e-324,0,0: expected null not to be null\n    at /tmp/advantage-lens-challenge-mutations-GhCQ5P/src/challenge/distinguish-game.test.ts:156:39\n    at file:///home/claude/crypto-lab-advantage-lens/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:1695:35\n    at file:///home/claude/crypto-lab-advantage-lens/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:26\n    at file:///home/claude/crypto-lab-advantage-lens/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:3402:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///home/claude/crypto-lab-advantage-lens/node_modules/vi"
+      ],
+      "otherFailures": [],
+      "typecheckPassed": true,
+      "buildPassed": true,
+      "productionBundle": {
+        "file": "challenge-kit-D3RrYti6.js index-Ca_lkVku.js runtime-c1tNdsrP.js student-challenge-CubmiwQd.js",
+        "sha256": "4a788cb2efe12da2d08dfdc5e5080967568a8854b52592bc6f5ab7bbb9cf7d6a"
+      },
+      "productionBundleChanged": true,
+      "mutatedSha256": {
+        "src/challenge/distinguish-game.ts": "ce0f0546154c78e5bcfddb831eb2880efb9dd98a98b562ca9d6a81ccaed340f4"
+      },
+      "killed": true
+    },
+    {
+      "name": "setup reveals the bit by its order",
+      "owner": "The advantage-lens Challenge the oracle: setup is the public description, the same in every game; measure answers ±1 by the Born rule",
+      "failureMessages": [
+        "AssertionError: expected { r0: [ +0, 1, +0 ], …(2) } to deeply equal { r0: [ +0, +0, 1 ], …(2) }\n    at /tmp/advantage-lens-challenge-mutations-GhCQ5P/src/challenge/distinguish-game.test.ts:68:43\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async file:///home/claude/crypto-lab-advantage-lens/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
+      ],
+      "otherFailures": [
+        "The advantage-lens Challenge the worked program wins exactly as predicted: the Helstrom value on every exercise",
+        "shared browser/Python fixtures cases.json: real games, the tape each drew, every axis, Born probability, outcome and result"
+      ],
+      "typecheckPassed": true,
+      "buildPassed": true,
+      "productionBundle": {
+        "file": "challenge-kit-D3RrYti6.js index-B0cW3c_i.js runtime-c1tNdsrP.js student-challenge-DJENAAxQ.js",
+        "sha256": "85ec436b6d301ea0fcaa3eeb96fad3dd5282c1bb40b4688fef0db6c70f10ea26"
+      },
+      "productionBundleChanged": true,
+      "mutatedSha256": {
+        "src/challenge/distinguish-game.ts": "a87556c58f7828b8cba7cc59a0c4d7ed7b6fbcc0ff3b82ee0fcec9542cb2a65d"
       },
       "killed": true
     },
@@ -134,37 +177,39 @@
       "name": "a second measurement allowed",
       "owner": "The advantage-lens Challenge fails closed: a second measurement, a bad axis, setup with arguments, too many setups, a bad answer, sticky failure",
       "failureMessages": [
-        "Error: promise resolved \"1\" instead of rejecting\n    at _Assertion.__VITEST_REJECTS__ (file:///home/claude/crypto-lab-advantage-lens/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2181:33)\n    at _Assertion.propertyGetter (file:///home/claude/crypto-lab-advantage-lens/node_modules/chai/index.js:1607:27)\n    at Reflect.get (<anonymous>)\n    at Object.proxyGetter [as get] (file:///home/claude/crypto-lab-advantage-lens/node_modules/chai/index.js:1696:22)\n    at /tmp/advantage-lens-challenge-mutations-Acp7VF/src/challenge/distinguish-game.test.ts:97:51\n    at process.processTicksAndRejections ("
+        "Error: promise resolved \"1\" instead of rejecting\n    at _Assertion.__VITEST_REJECTS__ (file:///home/claude/crypto-lab-advantage-lens/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2181:33)\n    at _Assertion.propertyGetter (file:///home/claude/crypto-lab-advantage-lens/node_modules/chai/index.js:1607:27)\n    at Reflect.get (<anonymous>)\n    at Object.proxyGetter [as get] (file:///home/claude/crypto-lab-advantage-lens/node_modules/chai/index.js:1696:22)\n    at /tmp/advantage-lens-challenge-mutations-GhCQ5P/src/challenge/distinguish-game.test.ts:98:51\n    at process.processTicksAndRejections ("
       ],
       "otherFailures": [],
       "typecheckPassed": true,
       "buildPassed": true,
       "productionBundle": {
-        "file": "challenge-kit-D3RrYti6.js index-BA7PK7Nd.js runtime-c1tNdsrP.js student-challenge-Df6EtT2m.js",
-        "sha256": "9b50b806daa020cc0a506c1e9d3d435e48da182176c4224ff768801c00620b6c"
+        "file": "challenge-kit-D3RrYti6.js index-BVf6ZBId.js runtime-c1tNdsrP.js student-challenge-3gzbK4dJ.js",
+        "sha256": "1ce18cfbf881d6b55e4d6804ae48c629e9741006274bd9644fd7742b38cd0e07"
       },
       "productionBundleChanged": true,
       "mutatedSha256": {
-        "src/challenge/distinguish-game.ts": "aee326be8085743482fcfd68b66948c3a7ad201c4352a94c31166bf8501a8984"
+        "src/challenge/distinguish-game.ts": "2d5624fafe7a7523846c563e030f180a91e19045060fd2c1fa26a466d417ce3f"
       },
       "killed": true
     },
     {
       "name": "a zero axis accepted",
-      "owner": "The advantage-lens Challenge fails closed: a second measurement, a bad axis, setup with arguments, too many setups, a bad answer, sticky failure",
+      "owner": "The advantage-lens Challenge A2 fails closed: an all-zero axis (−0 too), NaN and ±Infinity are refused, end the game and stay refused",
       "failureMessages": [
-        "Error: promise resolved \"-1\" instead of rejecting\n    at _Assertion.__VITEST_REJECTS__ (file:///home/claude/crypto-lab-advantage-lens/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2181:33)\n    at _Assertion.propertyGetter (file:///home/claude/crypto-lab-advantage-lens/node_modules/chai/index.js:1607:27)\n    at Reflect.get (<anonymous>)\n    at Object.proxyGetter [as get] (file:///home/claude/crypto-lab-advantage-lens/node_modules/chai/index.js:1696:22)\n    at /tmp/advantage-lens-challenge-mutations-Acp7VF/src/challenge/distinguish-game.test.ts:101:43\n    at process.processTicksAndRejections"
+        "AssertionError: 0,0,0: expected [ NaN, NaN, NaN ] to be null\n    at /tmp/advantage-lens-challenge-mutations-GhCQ5P/src/challenge/distinguish-game.test.ts:170:43\n    at file:///home/claude/crypto-lab-advantage-lens/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:1695:35\n    at file:///home/claude/crypto-lab-advantage-lens/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:26\n    at file:///home/claude/crypto-lab-advantage-lens/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:3402:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///home/claude/crypto-lab-advantage-lens/node_module"
       ],
-      "otherFailures": [],
+      "otherFailures": [
+        "The advantage-lens Challenge fails closed: a second measurement, a bad axis, setup with arguments, too many setups, a bad answer, sticky failure"
+      ],
       "typecheckPassed": true,
       "buildPassed": true,
       "productionBundle": {
-        "file": "challenge-kit-D3RrYti6.js index-CaTV5RED.js runtime-c1tNdsrP.js student-challenge-DzUiB6Xn.js",
-        "sha256": "f513d42606399ea43104f34fac7ad7c062bbbd8b0f189959e1a5d9865bb43abf"
+        "file": "challenge-kit-D3RrYti6.js index-VytR3kS1.js runtime-c1tNdsrP.js student-challenge-CV46KWeL.js",
+        "sha256": "3d798f51e0296cd1d0df4b09e450549877cf716bd135aac0b7092c2e69c75c3d"
       },
       "productionBundleChanged": true,
       "mutatedSha256": {
-        "src/challenge/distinguish-game.ts": "9604052969c13f52b74919268586cb339f5f860d2474ffe2a38315e4ab8ef136"
+        "src/challenge/distinguish-game.ts": "11652fe40dd6e258bad266693796756371debc858763a3b9a86d8207c2bd0989"
       },
       "killed": true
     },
@@ -172,18 +217,20 @@
       "name": "a non-finite axis accepted",
       "owner": "The advantage-lens Challenge fails closed: a second measurement, a bad axis, setup with arguments, too many setups, a bad answer, sticky failure",
       "failureMessages": [
-        "Error: promise resolved \"-1\" instead of rejecting\n    at _Assertion.__VITEST_REJECTS__ (file:///home/claude/crypto-lab-advantage-lens/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2181:33)\n    at _Assertion.propertyGetter (file:///home/claude/crypto-lab-advantage-lens/node_modules/chai/index.js:1607:27)\n    at Reflect.get (<anonymous>)\n    at Object.proxyGetter [as get] (file:///home/claude/crypto-lab-advantage-lens/node_modules/chai/index.js:1696:22)\n    at /tmp/advantage-lens-challenge-mutations-Acp7VF/src/challenge/distinguish-game.test.ts:101:43\n    at process.processTicksAndRejections"
+        "Error: promise resolved \"-1\" instead of rejecting\n    at _Assertion.__VITEST_REJECTS__ (file:///home/claude/crypto-lab-advantage-lens/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2181:33)\n    at _Assertion.propertyGetter (file:///home/claude/crypto-lab-advantage-lens/node_modules/chai/index.js:1607:27)\n    at Reflect.get (<anonymous>)\n    at Object.proxyGetter [as get] (file:///home/claude/crypto-lab-advantage-lens/node_modules/chai/index.js:1696:22)\n    at /tmp/advantage-lens-challenge-mutations-GhCQ5P/src/challenge/distinguish-game.test.ts:102:43\n    at process.processTicksAndRejections"
       ],
-      "otherFailures": [],
+      "otherFailures": [
+        "The advantage-lens Challenge A2 fails closed: an all-zero axis (−0 too), NaN and ±Infinity are refused, end the game and stay refused"
+      ],
       "typecheckPassed": true,
       "buildPassed": true,
       "productionBundle": {
-        "file": "challenge-kit-D3RrYti6.js index-Bjwd-Tv4.js runtime-c1tNdsrP.js student-challenge-Zh2n59vK.js",
-        "sha256": "0adad414f4b23fa621ef9f0cb1e0662376c46eacdc263c3bc1d5dadccca7303d"
+        "file": "challenge-kit-D3RrYti6.js index-CWWsnS4H.js runtime-c1tNdsrP.js student-challenge-C6nxcyHh.js",
+        "sha256": "641e2cec8ddba13e8cf36f06ff4e0eeba652371fbdc07cdec30bcb068a47e82e"
       },
       "productionBundleChanged": true,
       "mutatedSha256": {
-        "src/challenge/distinguish-game.ts": "721e6f75e06ae8a3afb2f032bfce40a7cfd767a5dd02ad90f5b5de835f58d259"
+        "src/challenge/distinguish-game.ts": "587d817cfd074d7495ef65ef7f5d32989500a6dcb60c3d193e3c66832246a328"
       },
       "killed": true
     },
@@ -191,18 +238,18 @@
       "name": "setup with arguments accepted",
       "owner": "The advantage-lens Challenge fails closed: a second measurement, a bad axis, setup with arguments, too many setups, a bad answer, sticky failure",
       "failureMessages": [
-        "Error: promise resolved \"{ r0: [ 0.6, +0, 0.8 ], …(2) }\" instead of rejecting\n    at _Assertion.__VITEST_REJECTS__ (file:///home/claude/crypto-lab-advantage-lens/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2181:33)\n    at _Assertion.propertyGetter (file:///home/claude/crypto-lab-advantage-lens/node_modules/chai/index.js:1607:27)\n    at Reflect.get (<anonymous>)\n    at Object.proxyGetter [as get] (file:///home/claude/crypto-lab-advantage-lens/node_modules/chai/index.js:1696:22)\n    at /tmp/advantage-lens-challenge-mutations-Acp7VF/src/challenge/distinguish-game.test.ts:107:41\n    at proce"
+        "Error: promise resolved \"{ r0: [ 0.6, +0, 0.8 ], …(2) }\" instead of rejecting\n    at _Assertion.__VITEST_REJECTS__ (file:///home/claude/crypto-lab-advantage-lens/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2181:33)\n    at _Assertion.propertyGetter (file:///home/claude/crypto-lab-advantage-lens/node_modules/chai/index.js:1607:27)\n    at Reflect.get (<anonymous>)\n    at Object.proxyGetter [as get] (file:///home/claude/crypto-lab-advantage-lens/node_modules/chai/index.js:1696:22)\n    at /tmp/advantage-lens-challenge-mutations-GhCQ5P/src/challenge/distinguish-game.test.ts:108:41\n    at proce"
       ],
       "otherFailures": [],
       "typecheckPassed": true,
       "buildPassed": true,
       "productionBundle": {
-        "file": "challenge-kit-D3RrYti6.js index-CSTkk4zS.js runtime-c1tNdsrP.js student-challenge-BhPStaLB.js",
-        "sha256": "2fd108a44e674fa0432d6a550a8d26008baf998f0026e912ab9c0a7688ca52a2"
+        "file": "challenge-kit-D3RrYti6.js index-EQtdBLff.js runtime-c1tNdsrP.js student-challenge-CHpuz8XH.js",
+        "sha256": "2a5a3065fd96b81b422d114115278554882621e9bfa53ab9696cb55489129616"
       },
       "productionBundleChanged": true,
       "mutatedSha256": {
-        "src/challenge/distinguish-game.ts": "896c40471f28fce068225ef175766dc0109d6e197336ba9b14a537ecfacda614"
+        "src/challenge/distinguish-game.ts": "969e26b83d15a5ef0d2055d83fb73c3dc57558783f568f06cc393b9f739442a8"
       },
       "killed": true
     },
@@ -210,18 +257,18 @@
       "name": "one setup too many allowed",
       "owner": "The advantage-lens Challenge fails closed: a second measurement, a bad axis, setup with arguments, too many setups, a bad answer, sticky failure",
       "failureMessages": [
-        "Error: promise resolved \"{ r0: [ 0.6, +0, 0.8 ], …(2) }\" instead of rejecting\n    at _Assertion.__VITEST_REJECTS__ (file:///home/claude/crypto-lab-advantage-lens/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2181:33)\n    at _Assertion.propertyGetter (file:///home/claude/crypto-lab-advantage-lens/node_modules/chai/index.js:1607:27)\n    at Reflect.get (<anonymous>)\n    at Object.proxyGetter [as get] (file:///home/claude/crypto-lab-advantage-lens/node_modules/chai/index.js:1696:22)\n    at /tmp/advantage-lens-challenge-mutations-Acp7VF/src/challenge/distinguish-game.test.ts:113:41\n    at proce"
+        "Error: promise resolved \"{ r0: [ 0.6, +0, 0.8 ], …(2) }\" instead of rejecting\n    at _Assertion.__VITEST_REJECTS__ (file:///home/claude/crypto-lab-advantage-lens/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2181:33)\n    at _Assertion.propertyGetter (file:///home/claude/crypto-lab-advantage-lens/node_modules/chai/index.js:1607:27)\n    at Reflect.get (<anonymous>)\n    at Object.proxyGetter [as get] (file:///home/claude/crypto-lab-advantage-lens/node_modules/chai/index.js:1696:22)\n    at /tmp/advantage-lens-challenge-mutations-GhCQ5P/src/challenge/distinguish-game.test.ts:114:41\n    at proce"
       ],
       "otherFailures": [],
       "typecheckPassed": true,
       "buildPassed": true,
       "productionBundle": {
-        "file": "challenge-kit-D3RrYti6.js index-D7RyVETu.js runtime-c1tNdsrP.js student-challenge-CM5dXwUy.js",
-        "sha256": "57a9463aa0f74c0a09f84d84301bb087c61ffc9ae5b5b7652853874347da8160"
+        "file": "challenge-kit-D3RrYti6.js index-DYLC9_C-.js runtime-c1tNdsrP.js student-challenge-DemrHdh7.js",
+        "sha256": "b50ecd279c5b8797e86812122862e95dad8f85b4d38a466b58dfcfb1d11ca526"
       },
       "productionBundleChanged": true,
       "mutatedSha256": {
-        "src/challenge/distinguish-game.ts": "b78b670d8a44347b873c68b3e08f965e452cd143bd5c6a94cd09ad46f15827ff"
+        "src/challenge/distinguish-game.ts": "5d8ae65d37d436d3c9a5395887c4ed96c71529b88e14f63f1a5a57acf6ea829c"
       },
       "killed": true
     },
@@ -229,18 +276,18 @@
       "name": "any number accepted as a guess",
       "owner": "The advantage-lens Challenge fails closed: a second measurement, a bad axis, setup with arguments, too many setups, a bad answer, sticky failure",
       "failureMessages": [
-        "Error: promise resolved \"{ won: false, …(5) }\" instead of rejecting\n    at _Assertion.__VITEST_REJECTS__ (file:///home/claude/crypto-lab-advantage-lens/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2181:33)\n    at _Assertion.propertyGetter (file:///home/claude/crypto-lab-advantage-lens/node_modules/chai/index.js:1607:27)\n    at Reflect.get (<anonymous>)\n    at Object.proxyGetter [as get] (file:///home/claude/crypto-lab-advantage-lens/node_modules/chai/index.js:1696:22)\n    at /tmp/advantage-lens-challenge-mutations-Acp7VF/src/challenge/distinguish-game.test.ts:116:55\n    at process.process"
+        "Error: promise resolved \"{ won: false, …(5) }\" instead of rejecting\n    at _Assertion.__VITEST_REJECTS__ (file:///home/claude/crypto-lab-advantage-lens/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2181:33)\n    at _Assertion.propertyGetter (file:///home/claude/crypto-lab-advantage-lens/node_modules/chai/index.js:1607:27)\n    at Reflect.get (<anonymous>)\n    at Object.proxyGetter [as get] (file:///home/claude/crypto-lab-advantage-lens/node_modules/chai/index.js:1696:22)\n    at /tmp/advantage-lens-challenge-mutations-GhCQ5P/src/challenge/distinguish-game.test.ts:117:55\n    at process.process"
       ],
       "otherFailures": [],
       "typecheckPassed": true,
       "buildPassed": true,
       "productionBundle": {
-        "file": "challenge-kit-D3RrYti6.js index-6X9EGkfE.js runtime-c1tNdsrP.js student-challenge-BTsj5Ud3.js",
-        "sha256": "4c3c3190db33a7133646bed75f63cc3416dff1faaad14caa58b14a02cbaa6d9e"
+        "file": "challenge-kit-D3RrYti6.js index-BD3a3MqU.js runtime-c1tNdsrP.js student-challenge-CgUWlWEB.js",
+        "sha256": "a02325c2157f0f893669b112177af9a821d74d98f1a08f81b42807d519195172"
       },
       "productionBundleChanged": true,
       "mutatedSha256": {
-        "src/challenge/distinguish-game.ts": "36f503eab8a76a51629366fc84d6fabb3d1e80bf52e35f3b840b93fa97832216"
+        "src/challenge/distinguish-game.ts": "fd5d542e575651d374d519c2b7887823b4123a77dbca094eb1e3e420d095eefe"
       },
       "killed": true
     },
@@ -248,18 +295,20 @@
       "name": "forgotten sticky failure",
       "owner": "The advantage-lens Challenge fails closed: a second measurement, a bad axis, setup with arguments, too many setups, a bad answer, sticky failure",
       "failureMessages": [
-        "Error: promise resolved \"{ r0: [ +0, +0, 1 ], …(2) }\" instead of rejecting\n    at _Assertion.__VITEST_REJECTS__ (file:///home/claude/crypto-lab-advantage-lens/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2181:33)\n    at _Assertion.propertyGetter (file:///home/claude/crypto-lab-advantage-lens/node_modules/chai/index.js:1607:27)\n    at Reflect.get (<anonymous>)\n    at Object.proxyGetter [as get] (file:///home/claude/crypto-lab-advantage-lens/node_modules/chai/index.js:1696:22)\n    at /tmp/advantage-lens-challenge-mutations-Acp7VF/src/challenge/distinguish-game.test.ts:98:42\n    at process.p"
+        "Error: promise resolved \"{ r0: [ +0, +0, 1 ], …(2) }\" instead of rejecting\n    at _Assertion.__VITEST_REJECTS__ (file:///home/claude/crypto-lab-advantage-lens/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2181:33)\n    at _Assertion.propertyGetter (file:///home/claude/crypto-lab-advantage-lens/node_modules/chai/index.js:1607:27)\n    at Reflect.get (<anonymous>)\n    at Object.proxyGetter [as get] (file:///home/claude/crypto-lab-advantage-lens/node_modules/chai/index.js:1696:22)\n    at /tmp/advantage-lens-challenge-mutations-GhCQ5P/src/challenge/distinguish-game.test.ts:99:42\n    at process.p"
       ],
-      "otherFailures": [],
+      "otherFailures": [
+        "The advantage-lens Challenge A2 fails closed: an all-zero axis (−0 too), NaN and ±Infinity are refused, end the game and stay refused"
+      ],
       "typecheckPassed": true,
       "buildPassed": true,
       "productionBundle": {
-        "file": "challenge-kit-D3RrYti6.js index-CFVp4k63.js runtime-c1tNdsrP.js student-challenge-Dvou4DLC.js",
-        "sha256": "cf076691209d36cf37ba16514afa4b949ebfb754b5ff697b74183a1765d27085"
+        "file": "challenge-kit-D3RrYti6.js index-DJy5Y3zU.js runtime-c1tNdsrP.js student-challenge-3CsBwy2n.js",
+        "sha256": "90badbd290d308932c3047d1667bcb8c33364c61a76fcb53350e3f2aac81a5e1"
       },
       "productionBundleChanged": true,
       "mutatedSha256": {
-        "src/challenge/distinguish-game.ts": "29594bb3646f06c7b87cacefe4678f0303b68ce57f72502c234c93b76ba0a016"
+        "src/challenge/distinguish-game.ts": "461d6825b69548eabce7c460a7e60925dc641cfa8676199cc5fd8332ab96cbcc"
       },
       "killed": true
     },
@@ -267,26 +316,26 @@
       "name": "randomness not read as drawn",
       "owner": "The advantage-lens Challenge draws exactly 8 random bytes per game, two uniforms, and refuses a bad random source",
       "failureMessages": [
-        "AssertionError: expected 9 to be 8 // Object.is equality\n    at Object.randomBytes (/tmp/advantage-lens-challenge-mutations-Acp7VF/src/challenge/distinguish-game.test.ts:126:89)\n    at createDistinguishGame (/tmp/advantage-lens-challenge-mutations-Acp7VF/src/challenge/distinguish-game.ts:70:26)\n    at /tmp/advantage-lens-challenge-mutations-Acp7VF/src/challenge/distinguish-game.test.ts:126:11\n    at file:///home/claude/crypto-lab-advantage-lens/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:1695:35\n    at file:///home/claude/crypto-lab-advantage-lens/node_modules/vitest/dist/chunks/run.zBhXlc"
+        "AssertionError: expected 9 to be 8 // Object.is equality\n    at Object.randomBytes (/tmp/advantage-lens-challenge-mutations-GhCQ5P/src/challenge/distinguish-game.test.ts:127:89)\n    at createDistinguishGame (/tmp/advantage-lens-challenge-mutations-GhCQ5P/src/challenge/distinguish-game.ts:84:26)\n    at /tmp/advantage-lens-challenge-mutations-GhCQ5P/src/challenge/distinguish-game.test.ts:127:11\n    at file:///home/claude/crypto-lab-advantage-lens/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:1695:35\n    at file:///home/claude/crypto-lab-advantage-lens/node_modules/vitest/dist/chunks/run.zBhXlc"
       ],
       "otherFailures": [],
       "typecheckPassed": true,
       "buildPassed": true,
       "productionBundle": {
-        "file": "challenge-kit-D3RrYti6.js index-CKFb_uwE.js runtime-c1tNdsrP.js student-challenge-DutNTi5z.js",
-        "sha256": "5b419e4dd12e7c00633e7c8a4652c71210a6dff1c5216d8df7db9d437df7a7fd"
+        "file": "challenge-kit-D3RrYti6.js index-Ca8BokvA.js runtime-c1tNdsrP.js student-challenge-BwYzje2L.js",
+        "sha256": "2f1307b303cf74e5d6a7e6c3c4023844b0870f4007e57861bc80d94571a10c9f"
       },
       "productionBundleChanged": true,
       "mutatedSha256": {
-        "src/challenge/distinguish-game.ts": "446b23643db9735f5b717e00198fd323d6db8f920ceb524dafe3ff942c0c0010"
+        "src/challenge/distinguish-game.ts": "fed33c827f319058e35628e4fd0b181f589c9cbbb3bdaa5fe7ce32d767c64fcb"
       },
       "killed": true
     }
   ],
-  "restoredPassed": 6,
+  "restoredPassed": 8,
   "restoredBundle": {
-    "file": "challenge-kit-D3RrYti6.js index-KT9HWEbX.js runtime-c1tNdsrP.js student-challenge-DboD0lYe.js",
-    "sha256": "0717d001abba77de45e6215b6572e0cc491a40f5f34e98077fc46117e2fd4a9a"
+    "file": "challenge-kit-D3RrYti6.js index-C2gA6wrH.js runtime-c1tNdsrP.js student-challenge-ChzXM8b9.js",
+    "sha256": "7156582af4e42c7f5bab0d922c16705ac35d6be2aeae85d9448a80652b2e1613"
   },
   "restored": true,
   "allKilled": true

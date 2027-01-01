@@ -56,4 +56,5 @@ for n in (100, 1000, 10000):
     bound = len(marks) * 0.0005
     print(f"  n = {n:5d}, {len(marks)} looks: some band wholly above {any_above.mean():.5f}; "
           f"final band above {final_above.mean():.5f}; rate above at some look {rate_above_any.mean():.3f}; "
+          f"final rate above {(wins / n > P).mean():.3f}; "
           f"union bound {len(marks)} x 0.0005 = {bound:.3f}")

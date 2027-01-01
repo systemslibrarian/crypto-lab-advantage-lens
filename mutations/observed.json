@@ -1,6 +1,6 @@
 {
-  "ranAt": "2027-01-01T02:35:37.035Z",
-  "baselineBundle": "aad3539ba608d70401ccd56fa1f0a338",
+  "ranAt": "2027-01-01T02:46:38.873Z",
+  "baselineBundle": "60c6d39487c7551d23ab6d4ad9c79a02",
   "restoredBundleMatches": true,
   "killed": 24,
   "total": 24,
@@ -36,7 +36,7 @@
       "bundleHashChanged": true,
       "ownerFailedMutated": true,
       "result": "KILLED",
-      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:248:3 › displayed claims › push it: the priors stay inside the norm (INV-5) — p0 = 0.9 gives 0.952769…, not 0.853553…; orthogonal 1, identical and perpendicular ½, prior 1 gives 1 (979ms)"
+      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:248:3 › displayed claims › push it: the priors stay inside the norm (INV-5) — p0 = 0.9 gives 0.952769…, not 0.853553…; orthogonal 1, identical and perpendicular ½, prior 1 gives 1 (794ms)"
     },
     {
       "id": "M04",
@@ -47,7 +47,7 @@
       "bundleHashChanged": true,
       "ownerFailedMutated": true,
       "result": "KILLED",
-      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:170:3 › displayed claims › the game: your axis’s exact success re-derived by the Born rule here; INV-1 band on every point; INV-3 at 10000 rounds (650ms)"
+      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:170:3 › displayed claims › the game: your axis’s exact success re-derived by the Born rule here; INV-1 band on every point; INV-3 at 10000 rounds (554ms)"
     },
     {
       "id": "M05",
@@ -58,7 +58,7 @@
       "bundleHashChanged": true,
       "ownerFailedMutated": true,
       "result": "KILLED",
-      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:208:3 › displayed claims › the reveal: the trace norm two independent ways (INV-2), and the ceiling is the maximum of a sweep done here (INV-4) (5.7s)"
+      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:208:3 › displayed claims › the reveal: the trace norm two independent ways (INV-2), and the ceiling is the maximum of a sweep done here (INV-4) (5.6s)"
     },
     {
       "id": "M06",
@@ -69,7 +69,7 @@
       "bundleHashChanged": true,
       "ownerFailedMutated": true,
       "result": "KILLED",
-      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:170:3 › displayed claims › the game: your axis’s exact success re-derived by the Born rule here; INV-1 band on every point; INV-3 at 10000 rounds (934ms)"
+      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:170:3 › displayed claims › the game: your axis’s exact success re-derived by the Born rule here; INV-1 band on every point; INV-3 at 10000 rounds (760ms)"
     },
     {
       "id": "M07",
@@ -80,7 +80,7 @@
       "bundleHashChanged": true,
       "ownerFailedMutated": true,
       "result": "KILLED",
-      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:139:3 › displayed claims › two coins: the ceiling is ½ + ½|A − B|, every band is a Wilson interval, and no rate line is drawn without its band (583ms)"
+      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:139:3 › displayed claims › two coins: the ceiling is ½ + ½|A − B|, every band is a Wilson interval, and no rate line is drawn without its band (472ms)"
     },
     {
       "id": "M08",
@@ -91,7 +91,7 @@
       "bundleHashChanged": true,
       "ownerFailedMutated": true,
       "result": "KILLED",
-      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:139:3 › displayed claims › two coins: the ceiling is ½ + ½|A − B|, every band is a Wilson interval, and no rate line is drawn without its band (675ms)"
+      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:139:3 › displayed claims › two coins: the ceiling is ½ + ½|A − B|, every band is a Wilson interval, and no rate line is drawn without its band (527ms)"
     },
     {
       "id": "M09",
@@ -102,7 +102,7 @@
       "bundleHashChanged": true,
       "ownerFailedMutated": true,
       "result": "KILLED",
-      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:139:3 › displayed claims › two coins: the ceiling is ½ + ½|A − B|, every band is a Wilson interval, and no rate line is drawn without its band (614ms)"
+      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:139:3 › displayed claims › two coins: the ceiling is ½ + ½|A − B|, every band is a Wilson interval, and no rate line is drawn without its band (455ms)"
     },
     {
       "id": "M10",
@@ -113,7 +113,7 @@
       "bundleHashChanged": true,
       "ownerFailedMutated": true,
       "result": "KILLED",
-      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:318:3 › displayed claims › the negative claim: every one-copy check passes and 25 copies beat the one-copy ceiling anyway (756ms)"
+      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:318:3 › displayed claims › the negative claim: every one-copy check passes and 25 copies beat the one-copy ceiling anyway (607ms)"
     },
     {
       "id": "M11",
@@ -124,7 +124,7 @@
       "bundleHashChanged": true,
       "ownerFailedMutated": true,
       "result": "KILLED",
-      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:318:3 › displayed claims › the negative claim: every one-copy check passes and 25 copies beat the one-copy ceiling anyway (30.8s)"
+      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:318:3 › displayed claims › the negative claim: every one-copy check passes and 25 copies beat the one-copy ceiling anyway (30.6s)"
     },
     {
       "id": "M12",
@@ -135,7 +135,7 @@
       "bundleHashChanged": true,
       "ownerFailedMutated": true,
       "result": "KILLED",
-      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:318:3 › displayed claims › the negative claim: every one-copy check passes and 25 copies beat the one-copy ceiling anyway (5.8s)"
+      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:318:3 › displayed claims › the negative claim: every one-copy check passes and 25 copies beat the one-copy ceiling anyway (5.6s)"
     },
     {
       "id": "M13",
@@ -146,7 +146,7 @@
       "bundleHashChanged": true,
       "ownerFailedMutated": true,
       "result": "KILLED",
-      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:318:3 › displayed claims › the negative claim: every one-copy check passes and 25 copies beat the one-copy ceiling anyway (30.8s)"
+      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:318:3 › displayed claims › the negative claim: every one-copy check passes and 25 copies beat the one-copy ceiling anyway (30.6s)"
     },
     {
       "id": "M15",
@@ -168,7 +168,7 @@
       "bundleHashChanged": true,
       "ownerFailedMutated": true,
       "result": "KILLED",
-      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:248:3 › displayed claims › push it: the priors stay inside the norm (INV-5) — p0 = 0.9 gives 0.952769…, not 0.853553…; orthogonal 1, identical and perpendicular ½, prior 1 gives 1 (876ms)"
+      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:248:3 › displayed claims › push it: the priors stay inside the norm (INV-5) — p0 = 0.9 gives 0.952769…, not 0.853553…; orthogonal 1, identical and perpendicular ½, prior 1 gives 1 (771ms)"
     },
     {
       "id": "M17",
@@ -179,7 +179,7 @@
       "bundleHashChanged": true,
       "ownerFailedMutated": true,
       "result": "KILLED",
-      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:248:3 › displayed claims › push it: the priors stay inside the norm (INV-5) — p0 = 0.9 gives 0.952769…, not 0.853553…; orthogonal 1, identical and perpendicular ½, prior 1 gives 1 (834ms)"
+      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:248:3 › displayed claims › push it: the priors stay inside the norm (INV-5) — p0 = 0.9 gives 0.952769…, not 0.853553…; orthogonal 1, identical and perpendicular ½, prior 1 gives 1 (835ms)"
     },
     {
       "id": "M18",
@@ -245,7 +245,7 @@
       "bundleHashChanged": true,
       "ownerFailedMutated": true,
       "result": "KILLED",
-      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:318:3 › displayed claims › the negative claim: every one-copy check passes and 25 copies beat the one-copy ceiling anyway (5.7s)"
+      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:318:3 › displayed claims › the negative claim: every one-copy check passes and 25 copies beat the one-copy ceiling anyway (5.6s)"
     },
     {
       "id": "M24",
@@ -256,7 +256,7 @@
       "bundleHashChanged": true,
       "ownerFailedMutated": true,
       "result": "KILLED",
-      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:318:3 › displayed claims › the negative claim: every one-copy check passes and 25 copies beat the one-copy ceiling anyway (664ms)"
+      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:318:3 › displayed claims › the negative claim: every one-copy check passes and 25 copies beat the one-copy ceiling anyway (677ms)"
     },
     {
       "id": "M14",

@@ -163,7 +163,14 @@ Derived by hand from F2–F4 and confirmed with a separate numpy script (explici
 | fixture F = cos²(π/16) | 0.9619397662556434 |
 | fixture one-copy ceiling | 0.5975451610080642 |
 | n-copy ceilings n = 1…5, 7 | 0.597545, 0.636631, 0.665748, 0.689584, 0.709974, 0.743854 |
-| n = 25 ceiling / majority of 25 | 0.8940017744455127 / 0.8400971018346536 |
+| n = 25 ceiling (analytic, not implemented) / majority of 25 | 0.8940017744455127 / 0.8400971018346536 |
+| fixture per-copy conditional successes q0, q1 (review A3) | 0.5975451610080642 each (symmetric pair) |
+| majority, asymmetric pair [0,0,0.9] vs [0,0,−0.3], p0 = ½: q0, q1; n = 1, 3, 5, 25 (A3) | 0.95, 0.65; 0.8, 0.8555, 0.88183625, 0.969777543198534 (averaged form at n = 3: 0.896, wrong) |
+| majority, [0.3,−0.2,0.5] vs [−0.1,0.7,0.2], p0 = 0.4, n = 3 (A3) | 0.856193896797173 |
+| identical states, any n (A5) | ½ |
+| orthogonal states, p0 = 0.9: ceiling / equal-prior form / label (A4) | 1 / 1 / "coincides for this pair; not generally valid" |
+| seeded optimal run (seed 4218, 1,000 rounds, \|0⟩ vs \|+⟩): final 99.9% band wholly above 0.853553 (A1) | 893 of 1,000; Wilson lower end 0.8565 |
+| Challenge axis [MAX_VALUE ×3] / [3, 4, 0] / [0, 0, 0] (A2) | [1/√3 ×3] / [0.6, 0.8, 0] / refused |
 | Challenge best success: pure-pair, mixed-pair, tilted-prior, prior-wins, identical | 0.853553, 0.75, 0.895285, 0.9, 0.5 |
 | Challenge z-axis control | 0.75, 0.70, 0.875, 0.65, 0.5 |
 
@@ -174,18 +181,42 @@ the sweep covers half the circle; the game measures state 0 for both bits; the W
 halved; the band is drawn empty (INV-1); the coins' TV is halved; the n-copy ceiling uses n + 1;
 the majority vote is read backwards; the negative-claim text is removed; a fixture check is switched
 off; the optimal axis takes the wrong eigenvector; a strategy's success ignores priors; the game's
-bit ignores the prior; a contrast token is darkened (gate bite).
+bit ignores the prior; a contrast token is darkened (gate bite). Added after the outside review of
+2026-12-31: the final checkpoint left out of the band-crossing count; a band crossing judged by the rate; the
+pointwise sentence dropped; majority success from the averaged one-copy success; "the priors are equal"
+whenever the formulas coincide; the old negative-claim wording; the identical-states value computed for the
+fixture pair.
 Challenge: inverted scorer; bit ignores prior; both bits prepare state 0; axis not normalised;
 setup reveals the bit by its order; a second measurement allowed; zero axis accepted; non-finite
 axis accepted; setup with arguments accepted; one setup too many; any number accepted as a guess;
-sticky failure forgotten; randomness not read as drawn.
+sticky failure forgotten; randomness not read as drawn; (review A2) an overflowing axis accepted as
+[0, 0, 0]; a tiny nonzero axis refused as zero.
 
 ### §4.1d NEGATIVE CLAIM
 
-> The Helstrom ceiling bounds an adversary who holds one copy of the state. It says nothing about an adversary who holds many copies of the same state: here every check of the one-copy bound passes, and twenty-five copies, each measured on its own and majority-voted, still beat it.
+> The one-copy numerical ceiling does not bound the many-copy experiment: here every check of the one-copy bound passes, and twenty-five copies, each measured on its own and majority-voted, still beat it.
+
+(Reworded after the outside review of 2026-12-31, A5. The first version said the ceiling "says nothing about
+an adversary who holds many copies". The page now also states that the theorem still applies to the
+tensor-product state ρ_b⊗25, with a higher ceiling, and that identical states stay at ½ however many copies.)
 
 Fixture: exhibit 05, button "Run one copy, then twenty-five" — |0⟩ against the pure state 22.5° away.
 Every enforced check green (two-route trace norm; sweep maximum; 4,000 one-copy rounds consistent
-with the ceiling; the 25-copy run under its own 25-copy ceiling), and the 25-copy majority-vote
-interval lies wholly above the one-copy ceiling. Scoped to the construction on the page: it says
+with the ceiling; the 25-copy run under its own 25-copy ceiling, which is analytic and not implemented), and the
+25-copy majority-vote interval lies wholly above the one-copy ceiling. Scoped to the construction on the page: it says
 nothing about any cryptosystem, and no claim is made that one copy is ever the right model.
+
+### Review of 2026-12-31 — notes on the invariants
+
+The outside review's findings A1–A5 and what changed are in `docs/review-2026-12-31.md`. Two notes on the
+owner's August text above, which stays verbatim:
+
+- **INV-1** asks that the rate never *appear* to exceed the ceiling. A plotted rate can and does exceed it — at
+  the optimal axis it ends above the ceiling about half the time, because the ceiling bounds a probability, not
+  a measured proportion. What the page enforces is the operational sense: the rate is never drawn without its
+  band, each band is labelled a nominal 99.9% pointwise Wilson interval, and the page says when the rate or a
+  whole band crosses, that repeated looks increase the chance of that, and how rare a band crossing should be
+  (a union bound over the run's looks). It no longer says the rate "falls back".
+- **The Challenge's axis** is any three finite numbers, not all zero. It is divided by its largest component
+  before normalising, in the page and in the Python kit alike, so no finite input can overflow to [0, 0, 0].
+
