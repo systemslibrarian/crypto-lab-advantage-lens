@@ -394,5 +394,6 @@ test.describe('displayed claims', () => {
     await expect(out.locator('[data-field="many-ceiling"]')).toContainText('analytic');
     await expect(out.locator('[data-field="many-ceiling"]')).toContainText('does not implement');
     await expect(out.locator('#wm-table thead')).toContainText('analytic, not implemented');
+    await expect(out.locator('#wm-chart .legend')).toContainText('analytic, not implemented');
   });
 });

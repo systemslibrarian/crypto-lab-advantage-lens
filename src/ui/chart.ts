@@ -160,7 +160,7 @@ export function copiesChart(rows: readonly CopiesPoint[], oneCopy: number, run: 
       class: 'chart copies',
       viewBox: `0 0 ${W} ${H}`,
       role: 'img',
-      'aria-label': `Best success against the number of copies, 1 to ${nMax}. One copy: ceiling ${prob(oneCopy)}. With ${run.n} copies majority voting measured ${prob(run.rate)}, band ${prob(run.lo)} to ${prob(run.hi)}, under the ${run.n}-copy ceiling ${prob(rows.at(-1)!.collective)}.`,
+      'aria-label': `Best success against the number of copies, 1 to ${nMax}. One copy: ceiling ${prob(oneCopy)}. With ${run.n} copies majority voting measured ${prob(run.rate)}, band ${prob(run.lo)} to ${prob(run.hi)}, under the ${run.n}-copy ceiling ${prob(rows.at(-1)!.collective)} (analytic; that joint measurement is not implemented).`,
     },
     ...frame([0, 0.25, 0.5, 0.75, 1]),
     ...rows.filter((r) => r.n === 1 || r.n % 4 === 1).map((r) => s('text', { class: 'tick', x: fix(xOf(r.n)), y: B + 16, 'text-anchor': 'middle' }, String(r.n))),
@@ -178,7 +178,7 @@ export function copiesChart(rows: readonly CopiesPoint[], oneCopy: number, run: 
     { class: 'chart-box', id },
     svg,
     legend([
-      ['swatch-curve', 'best possible with n copies (Helstrom on n copies)'],
+      ['swatch-curve', 'best joint measurement of n copies (Helstrom on the n-copy state; analytic, not implemented)'],
       ['swatch-majority', 'measure each copy, majority vote (exact)'],
       ['swatch-ceiling', 'the one-copy ceiling'],
       ['swatch-rate', `measured: ${run.n} copies, majority vote, with its band`],

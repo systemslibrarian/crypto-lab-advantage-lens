@@ -113,8 +113,8 @@ export const MUTATIONS = [
   {
     id: 'M12', what: 'negative-claim statement removed from the fixture (§4.1d bite, assertion 3)',
     file: 'src/ui/mattersPanel.ts',
-    anchor: "h('p', { class: 'negative-claim-title' }, 'What the Helstrom ceiling does NOT bound'), h('p', {}, NEGATIVE_CLAIM))",
-    replace: "h('p', { class: 'negative-claim-title' }, 'What the Helstrom ceiling does NOT bound'))",
+    anchor: "h('p', { class: 'negative-claim-title' }, 'What the one-copy ceiling does NOT bound'), h('p', {}, NEGATIVE_CLAIM), h('p', { 'data-claim-scope': '' }, CLAIM_SCOPE))",
+    replace: "h('p', { class: 'negative-claim-title' }, 'What the one-copy ceiling does NOT bound'), h('p', { 'data-claim-scope': '' }, CLAIM_SCOPE))",
     owner: CLAIM('the negative claim: every one-copy check passes'),
   },
   {
@@ -164,7 +164,7 @@ export const MUTATIONS = [
     id: 'M20', what: 'A1: the pointwise caveat is dropped from the crossing text',
     file: 'src/quantum/games.ts',
     anchor: '  return `${where} ${why} ${band} ${bandNote}`;',
-    replace: '  return `${where} ${why} ${bandNote}`;',
+    replace: '  return `${where} ${why} ${band.slice(0, 0)}${bandNote}`;',
     owner: UNIT('A1 seed 4218: 1000 rounds at the optimal axis'),
   },
   {

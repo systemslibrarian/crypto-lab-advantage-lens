@@ -1,9 +1,9 @@
 {
-  "ranAt": "2027-01-01T01:03:41.833Z",
-  "baselineBundle": "a240e443312e12d8c9a634cd52223f59",
+  "ranAt": "2027-01-01T02:35:37.035Z",
+  "baselineBundle": "aad3539ba608d70401ccd56fa1f0a338",
   "restoredBundleMatches": true,
-  "killed": 17,
-  "total": 17,
+  "killed": 24,
+  "total": 24,
   "records": [
     {
       "id": "M01",
@@ -36,7 +36,7 @@
       "bundleHashChanged": true,
       "ownerFailedMutated": true,
       "result": "KILLED",
-      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:223:3 › displayed claims › push it: the priors stay inside the norm (INV-5) — p0 = 0.9 gives 0.952769…, not 0.853553…; orthogonal 1, identical and perpendicular ½, prior 1 gives 1 (947ms)"
+      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:248:3 › displayed claims › push it: the priors stay inside the norm (INV-5) — p0 = 0.9 gives 0.952769…, not 0.853553…; orthogonal 1, identical and perpendicular ½, prior 1 gives 1 (979ms)"
     },
     {
       "id": "M04",
@@ -47,7 +47,7 @@
       "bundleHashChanged": true,
       "ownerFailedMutated": true,
       "result": "KILLED",
-      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:148:3 › displayed claims › the game: your axis’s exact success re-derived by the Born rule here; INV-1 band on every point; INV-3 at 10000 rounds (679ms)"
+      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:170:3 › displayed claims › the game: your axis’s exact success re-derived by the Born rule here; INV-1 band on every point; INV-3 at 10000 rounds (650ms)"
     },
     {
       "id": "M05",
@@ -58,7 +58,7 @@
       "bundleHashChanged": true,
       "ownerFailedMutated": true,
       "result": "KILLED",
-      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:183:3 › displayed claims › the reveal: the trace norm two independent ways (INV-2), and the ceiling is the maximum of a sweep done here (INV-4) (5.6s)"
+      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:208:3 › displayed claims › the reveal: the trace norm two independent ways (INV-2), and the ceiling is the maximum of a sweep done here (INV-4) (5.7s)"
     },
     {
       "id": "M06",
@@ -69,7 +69,7 @@
       "bundleHashChanged": true,
       "ownerFailedMutated": true,
       "result": "KILLED",
-      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:148:3 › displayed claims › the game: your axis’s exact success re-derived by the Born rule here; INV-1 band on every point; INV-3 at 10000 rounds (848ms)"
+      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:170:3 › displayed claims › the game: your axis’s exact success re-derived by the Born rule here; INV-1 band on every point; INV-3 at 10000 rounds (934ms)"
     },
     {
       "id": "M07",
@@ -80,7 +80,7 @@
       "bundleHashChanged": true,
       "ownerFailedMutated": true,
       "result": "KILLED",
-      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:117:3 › displayed claims › two coins: the ceiling is ½ + ½|A − B|, every band is a Wilson interval, and no rate line is drawn without its band (529ms)"
+      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:139:3 › displayed claims › two coins: the ceiling is ½ + ½|A − B|, every band is a Wilson interval, and no rate line is drawn without its band (583ms)"
     },
     {
       "id": "M08",
@@ -91,7 +91,7 @@
       "bundleHashChanged": true,
       "ownerFailedMutated": true,
       "result": "KILLED",
-      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:117:3 › displayed claims › two coins: the ceiling is ½ + ½|A − B|, every band is a Wilson interval, and no rate line is drawn without its band (663ms)"
+      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:139:3 › displayed claims › two coins: the ceiling is ½ + ½|A − B|, every band is a Wilson interval, and no rate line is drawn without its band (675ms)"
     },
     {
       "id": "M09",
@@ -102,7 +102,7 @@
       "bundleHashChanged": true,
       "ownerFailedMutated": true,
       "result": "KILLED",
-      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:117:3 › displayed claims › two coins: the ceiling is ½ + ½|A − B|, every band is a Wilson interval, and no rate line is drawn without its band (558ms)"
+      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:139:3 › displayed claims › two coins: the ceiling is ½ + ½|A − B|, every band is a Wilson interval, and no rate line is drawn without its band (614ms)"
     },
     {
       "id": "M10",
@@ -113,7 +113,7 @@
       "bundleHashChanged": true,
       "ownerFailedMutated": true,
       "result": "KILLED",
-      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:262:3 › displayed claims › the negative claim: every one-copy check passes and 25 copies beat the one-copy ceiling anyway (773ms)"
+      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:318:3 › displayed claims › the negative claim: every one-copy check passes and 25 copies beat the one-copy ceiling anyway (756ms)"
     },
     {
       "id": "M11",
@@ -124,7 +124,7 @@
       "bundleHashChanged": true,
       "ownerFailedMutated": true,
       "result": "KILLED",
-      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:262:3 › displayed claims › the negative claim: every one-copy check passes and 25 copies beat the one-copy ceiling anyway (30.8s)"
+      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:318:3 › displayed claims › the negative claim: every one-copy check passes and 25 copies beat the one-copy ceiling anyway (30.8s)"
     },
     {
       "id": "M12",
@@ -135,7 +135,7 @@
       "bundleHashChanged": true,
       "ownerFailedMutated": true,
       "result": "KILLED",
-      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:262:3 › displayed claims › the negative claim: every one-copy check passes and 25 copies beat the one-copy ceiling anyway (5.7s)"
+      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:318:3 › displayed claims › the negative claim: every one-copy check passes and 25 copies beat the one-copy ceiling anyway (5.8s)"
     },
     {
       "id": "M13",
@@ -146,7 +146,7 @@
       "bundleHashChanged": true,
       "ownerFailedMutated": true,
       "result": "KILLED",
-      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:262:3 › displayed claims › the negative claim: every one-copy check passes and 25 copies beat the one-copy ceiling anyway (30.7s)"
+      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:318:3 › displayed claims › the negative claim: every one-copy check passes and 25 copies beat the one-copy ceiling anyway (30.8s)"
     },
     {
       "id": "M15",
@@ -168,7 +168,7 @@
       "bundleHashChanged": true,
       "ownerFailedMutated": true,
       "result": "KILLED",
-      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:223:3 › displayed claims › push it: the priors stay inside the norm (INV-5) — p0 = 0.9 gives 0.952769…, not 0.853553…; orthogonal 1, identical and perpendicular ½, prior 1 gives 1 (783ms)"
+      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:248:3 › displayed claims › push it: the priors stay inside the norm (INV-5) — p0 = 0.9 gives 0.952769…, not 0.853553…; orthogonal 1, identical and perpendicular ½, prior 1 gives 1 (876ms)"
     },
     {
       "id": "M17",
@@ -179,7 +179,84 @@
       "bundleHashChanged": true,
       "ownerFailedMutated": true,
       "result": "KILLED",
-      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:223:3 › displayed claims › push it: the priors stay inside the norm (INV-5) — p0 = 0.9 gives 0.952769…, not 0.853553…; orthogonal 1, identical and perpendicular ½, prior 1 gives 1 (776ms)"
+      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:248:3 › displayed claims › push it: the priors stay inside the norm (INV-5) — p0 = 0.9 gives 0.952769…, not 0.853553…; orthogonal 1, identical and perpendicular ½, prior 1 gives 1 (834ms)"
+    },
+    {
+      "id": "M18",
+      "what": "A1: the final checkpoint is left out of the band-crossing count",
+      "file": "src/quantum/games.ts",
+      "owner": "npx vitest run -t \"A1 seed 4218: 1000 rounds at the optimal axis\"",
+      "ownerPassedUnmutated": true,
+      "bundleHashChanged": true,
+      "ownerFailedMutated": true,
+      "result": "KILLED",
+      "evidence": "FAIL  src/quantum/quantum.test.ts > review A1: the bands are pointwise, and a correct game can cross > A1 seed 4218: 1000 rounds at the optimal axis end with the whole band above the ceiling — the last checkpoint included — and the text say"
+    },
+    {
+      "id": "M19",
+      "what": "A1: a band crossing is judged by the rate, not by the band’s lower end",
+      "file": "src/quantum/games.ts",
+      "owner": "npx vitest run -t \"A1 seed 4218: 1000 rounds at the optimal axis\"",
+      "ownerPassedUnmutated": true,
+      "bundleHashChanged": true,
+      "ownerFailedMutated": true,
+      "result": "KILLED",
+      "evidence": "FAIL  src/quantum/quantum.test.ts > review A1: the bands are pointwise, and a correct game can cross > A1 seed 4218: 1000 rounds at the optimal axis end with the whole band above the ceiling — the last checkpoint included — and the text say"
+    },
+    {
+      "id": "M20",
+      "what": "A1: the pointwise caveat is dropped from the crossing text",
+      "file": "src/quantum/games.ts",
+      "owner": "npx vitest run -t \"A1 seed 4218: 1000 rounds at the optimal axis\"",
+      "ownerPassedUnmutated": true,
+      "bundleHashChanged": true,
+      "ownerFailedMutated": true,
+      "result": "KILLED",
+      "evidence": "FAIL  src/quantum/quantum.test.ts > review A1: the bands are pointwise, and a correct game can cross > A1 seed 4218: 1000 rounds at the optimal axis end with the whole band above the ceiling — the last checkpoint included — and the text say"
+    },
+    {
+      "id": "M21",
+      "what": "A3: majority success from the averaged one-copy success (the reviewed formula)",
+      "file": "src/quantum/games.ts",
+      "owner": "npx vitest run -t \"A3 an asymmetric mixed pair\"",
+      "ownerPassedUnmutated": true,
+      "bundleHashChanged": true,
+      "ownerFailedMutated": true,
+      "result": "KILLED",
+      "evidence": "FAIL  src/quantum/quantum.test.ts > review A3: majority voting when the copies share one hidden bit > A3 an asymmetric mixed pair: q0 = 0.95, q1 = 0.65; n = 1 gives 0.8, n = 3 gives 0.8555 (enumerated), not the averaged 0.896"
+    },
+    {
+      "id": "M22",
+      "what": "A4: \"the priors are equal\" whenever the two formulas coincide",
+      "file": "src/quantum/helstrom.ts",
+      "owner": "npx playwright test --project=claims --retries=0 -g \"push it, review A4\"",
+      "ownerPassedUnmutated": true,
+      "bundleHashChanged": true,
+      "ownerFailedMutated": true,
+      "result": "KILLED",
+      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:288:3 › displayed claims › push it, review A4: orthogonal states with p0 = 0.9 — the equal-prior formula coincides for this pair, and the page does not say the priors are equal (5.6s)"
+    },
+    {
+      "id": "M23",
+      "what": "A5: the old negative-claim wording (\"says nothing about\") restored",
+      "file": "src/ui/mattersPanel.ts",
+      "owner": "npx playwright test --project=claims --retries=0 -g \"the negative claim: every one-copy check passes\"",
+      "ownerPassedUnmutated": true,
+      "bundleHashChanged": true,
+      "ownerFailedMutated": true,
+      "result": "KILLED",
+      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:318:3 › displayed claims › the negative claim: every one-copy check passes and 25 copies beat the one-copy ceiling anyway (5.7s)"
+    },
+    {
+      "id": "M24",
+      "what": "A5: the identical-states ceiling is computed for the fixture pair instead",
+      "file": "src/ui/mattersPanel.ts",
+      "owner": "npx playwright test --project=claims --retries=0 -g \"the negative claim: every one-copy check passes\"",
+      "ownerPassedUnmutated": true,
+      "bundleHashChanged": true,
+      "ownerFailedMutated": true,
+      "result": "KILLED",
+      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:318:3 › displayed claims › the negative claim: every one-copy check passes and 25 copies beat the one-copy ceiling anyway (664ms)"
     },
     {
       "id": "M14",

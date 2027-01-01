@@ -104,6 +104,9 @@ test('browser claims pin the coins, the game, the two trace norms, the priors an
   assert.match(claims, /push it: the priors stay inside the norm \(INV-5\)/);
   assert.match(claims, /INV-1 band on every point; INV-3 at 10000 rounds/);
   assert.match(claims, /two coins: the ceiling is ½ \+ ½\|A − B\|/);
+  // Outside review of 2026-12-31: the unequal-prior orthogonal regression (A4) and the crossing checks (A1).
+  assert.match(claims, /push it, review A4: orthogonal states with p0 = 0\.9/);
+  assert.match(claims, /async function checkCrossings\(/);
 });
 
 test('the production build enforces maintenance controls', () => {
