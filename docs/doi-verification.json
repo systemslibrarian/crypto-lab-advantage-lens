@@ -1,0 +1,168 @@
+{
+  "checkedUtc": "2026-12-31",
+  "scope": "Every DOI in src/reading.json resolved in OpenAlex and Crossref on 2026-12-31 (no contact email sent); title, authors, year, venue, volume, issue and pages recorded below as the services return them. Goldwasser and Micali (CL18657), Fuchs and van de Graaf (ARX-quant-ph-9712042v2, the arXiv version) and Bae and Kwek (ARX-1707.02571v2, the arXiv version) are in the Master Catalog; the other five are not. Watrous's book was read in the author's free draft (Theorem 3.4, §3.5); the Fuchs–van de Graaf, Bae–Kwek and Audenaert et al. passages were read in their arXiv versions; Helstrom 1969 and Holevo 1973 are paywalled and no abstract is indexed, so their notes are kept to what Watrous's bibliographic remarks and the titles support (docs/accuracy-findings.md).",
+  "records": [
+    {
+      "doi": "10.1016/0022-0000(84)90070-9",
+      "title": "Probabilistic encryption",
+      "authorsOpenAlex": [
+        "Shafi Goldwasser",
+        "Silvio Micali"
+      ],
+      "authorsCrossref": [
+        "Shafi Goldwasser",
+        "Silvio Micali"
+      ],
+      "year": 1984,
+      "openalexId": "W4210300416",
+      "venue": "Journal of Computer and System Sciences",
+      "volume": "28",
+      "issue": "2",
+      "pages": "270-299",
+      "catalogId": "CL18657",
+      "citation": "Shafi Goldwasser and Silvio Micali, “Probabilistic Encryption,” Journal of Computer and System Sciences 28(2), 1984, pp. 270–299."
+    },
+    {
+      "doi": "10.1007/BF01007479",
+      "title": "Quantum detection and estimation theory",
+      "authorsOpenAlex": [
+        "Carl W. Helstrom"
+      ],
+      "authorsCrossref": [
+        "Carl W. Helstrom"
+      ],
+      "year": 1969,
+      "openalexId": "W2051869207",
+      "venue": "Journal of Statistical Physics",
+      "volume": "1",
+      "issue": "2",
+      "pages": "231-252",
+      "catalogId": null,
+      "citation": "Carl W. Helstrom, “Quantum Detection and Estimation Theory,” Journal of Statistical Physics 1(2), 1969, pp. 231–252."
+    },
+    {
+      "doi": "10.1017/9781316848142",
+      "title": "The Theory of Quantum Information",
+      "authorsOpenAlex": [
+        "John Watrous"
+      ],
+      "authorsCrossref": [
+        "John Watrous"
+      ],
+      "year": 2018,
+      "openalexId": "W2804172638",
+      "venue": "Cambridge University Press eBooks",
+      "volume": null,
+      "issue": null,
+      "pages": null,
+      "catalogId": null,
+      "citation": "John Watrous, The Theory of Quantum Information, Cambridge University Press, 2018."
+    },
+    {
+      "doi": "10.1080/01621459.1927.10502953",
+      "title": "Probable Inference, the Law of Succession, and Statistical Inference",
+      "authorsOpenAlex": [
+        "Edwin Bidwell Wilson"
+      ],
+      "authorsCrossref": [
+        "Edwin B. Wilson"
+      ],
+      "year": 1927,
+      "openalexId": "W2020018978",
+      "venue": "Journal of the American Statistical Association",
+      "volume": "22",
+      "issue": "158",
+      "pages": "209-212",
+      "catalogId": null,
+      "citation": "Edwin B. Wilson, “Probable Inference, the Law of Succession, and Statistical Inference,” Journal of the American Statistical Association 22(158), 1927, pp. 209–212."
+    },
+    {
+      "doi": "10.1016/0047-259X(73)90028-6",
+      "title": "Statistical decision theory for quantum systems",
+      "authorsOpenAlex": [
+        "Alexander Semenovich Holevo"
+      ],
+      "authorsCrossref": [
+        "A.S Holevo"
+      ],
+      "year": 1973,
+      "openalexId": "W2066072386",
+      "venue": "Journal of Multivariate Analysis",
+      "volume": "3",
+      "issue": "4",
+      "pages": "337-394",
+      "catalogId": null,
+      "citation": "A. S. Holevo, “Statistical Decision Theory for Quantum Systems,” Journal of Multivariate Analysis 3(4), 1973, pp. 337–394."
+    },
+    {
+      "doi": "10.1088/1751-8113/48/8/083001",
+      "title": "Quantum state discrimination and its applications",
+      "authorsOpenAlex": [
+        "Joonwoo Bae",
+        "L. C. Kwek"
+      ],
+      "authorsCrossref": [
+        "Joonwoo Bae",
+        "Leong-Chuan Kwek"
+      ],
+      "year": 2015,
+      "openalexId": "W2142505520",
+      "venue": "Journal of Physics A: Mathematical and Theoretical",
+      "volume": "48",
+      "issue": "8",
+      "pages": "083001-083001",
+      "catalogId": "ARX-1707.02571v2",
+      "citation": "Joonwoo Bae and Leong-Chuan Kwek, “Quantum State Discrimination and Its Applications,” Journal of Physics A: Mathematical and Theoretical 48(8), 2015, article 083001."
+    },
+    {
+      "doi": "10.1109/18.761271",
+      "title": "Cryptographic distinguishability measures for quantum-mechanical states",
+      "authorsOpenAlex": [
+        "Christopher A. Fuchs",
+        "Jeroen van de Graaf"
+      ],
+      "authorsCrossref": [
+        "C.A. Fuchs",
+        "J. van de Graaf"
+      ],
+      "year": 1999,
+      "openalexId": "W2167346196",
+      "venue": "IEEE Transactions on Information Theory",
+      "volume": "45",
+      "issue": "4",
+      "pages": "1216-1227",
+      "catalogId": "ARX-quant-ph-9712042v2",
+      "citation": "C. A. Fuchs and J. van de Graaf, “Cryptographic Distinguishability Measures for Quantum-Mechanical States,” IEEE Transactions on Information Theory 45(4), 1999, pp. 1216–1227."
+    },
+    {
+      "doi": "10.1103/PhysRevLett.98.160501",
+      "title": "Discriminating States: The Quantum Chernoff Bound",
+      "authorsOpenAlex": [
+        "Koenraad M. R. Audenaert",
+        "John Calsamiglia",
+        "Ramon Muñoz-Tapia",
+        "Emilio Bagan",
+        "Lluís Masanes",
+        "Antonio Acín",
+        "Frank Verstraete"
+      ],
+      "authorsCrossref": [
+        "K. M. R. Audenaert",
+        "J. Calsamiglia",
+        "R. Muñoz-Tapia",
+        "E. Bagan",
+        "Ll. Masanes",
+        "A. Acin",
+        "F. Verstraete"
+      ],
+      "year": 2007,
+      "openalexId": "W2033879010",
+      "venue": "Physical Review Letters",
+      "volume": "98",
+      "issue": "16",
+      "pages": "160501-160501",
+      "catalogId": null,
+      "citation": "K. M. R. Audenaert, J. Calsamiglia, R. Muñoz-Tapia, E. Bagan, Ll. Masanes, A. Acin and F. Verstraete, “Discriminating States: The Quantum Chernoff Bound,” Physical Review Letters 98(16), 2007, article 160501."
+    }
+  ]
+}
