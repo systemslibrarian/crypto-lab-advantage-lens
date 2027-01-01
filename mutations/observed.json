@@ -1,0 +1,196 @@
+{
+  "ranAt": "2027-01-01T01:03:41.833Z",
+  "baselineBundle": "a240e443312e12d8c9a634cd52223f59",
+  "restoredBundleMatches": true,
+  "killed": 17,
+  "total": 17,
+  "records": [
+    {
+      "id": "M01",
+      "what": "route A: the eigenvalues lose the off-diagonal term |b|²",
+      "file": "src/quantum/matrix.ts",
+      "owner": "npx vitest run -t \"known answers: \\\\|0⟩ vs \\\\|\\\\+⟩ = √2\"",
+      "ownerPassedUnmutated": true,
+      "bundleHashChanged": true,
+      "ownerFailedMutated": true,
+      "result": "KILLED",
+      "evidence": "FAIL  src/quantum/quantum.test.ts > INV-2: the trace norm two ways > known answers: |0⟩ vs |+⟩ = √2, orthogonal = 2, identical = 0, the mixed pair = 1"
+    },
+    {
+      "id": "M02",
+      "what": "route B: the Bloch distance forgets the y component",
+      "file": "src/quantum/bloch.ts",
+      "owner": "npx vitest run -t \"eigenvalue route and Euclidean route agree to 1e-12\"",
+      "ownerPassedUnmutated": true,
+      "bundleHashChanged": true,
+      "ownerFailedMutated": true,
+      "result": "KILLED",
+      "evidence": "FAIL  src/quantum/quantum.test.ts > INV-2: the trace norm two ways > eigenvalue route and Euclidean route agree to 1e-12 on 2000 random pairs and priors, y components included"
+    },
+    {
+      "id": "M03",
+      "what": "INV-5: the ceiling drops the priors (equal-prior form)",
+      "file": "src/quantum/helstrom.ts",
+      "owner": "npx playwright test --project=claims --retries=0 -g \"push it: the priors stay inside the norm \\\\(INV-5\\\\)\"",
+      "ownerPassedUnmutated": true,
+      "bundleHashChanged": true,
+      "ownerFailedMutated": true,
+      "result": "KILLED",
+      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:223:3 › displayed claims › push it: the priors stay inside the norm (INV-5) — p0 = 0.9 gives 0.952769…, not 0.853553…; orthogonal 1, identical and perpendicular ½, prior 1 gives 1 (947ms)"
+    },
+    {
+      "id": "M04",
+      "what": "Born rule: the projector for + points the wrong way",
+      "file": "src/quantum/helstrom.ts",
+      "owner": "npx playwright test --project=claims --retries=0 -g \"the game: your axis’s exact success re-derived\"",
+      "ownerPassedUnmutated": true,
+      "bundleHashChanged": true,
+      "ownerFailedMutated": true,
+      "result": "KILLED",
+      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:148:3 › displayed claims › the game: your axis’s exact success re-derived by the Born rule here; INV-1 band on every point; INV-3 at 10000 rounds (679ms)"
+    },
+    {
+      "id": "M05",
+      "what": "INV-4: the sweep covers only half the circle",
+      "file": "src/quantum/sweep.ts",
+      "owner": "npx playwright test --project=claims --retries=0 -g \"the reveal: the trace norm two independent ways\"",
+      "ownerPassedUnmutated": true,
+      "bundleHashChanged": true,
+      "ownerFailedMutated": true,
+      "result": "KILLED",
+      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:183:3 › displayed claims › the reveal: the trace norm two independent ways (INV-2), and the ceiling is the maximum of a sweep done here (INV-4) (5.6s)"
+    },
+    {
+      "id": "M06",
+      "what": "the game measures state 0 whatever the hidden bit",
+      "file": "src/quantum/games.ts",
+      "owner": "npx playwright test --project=claims --retries=0 -g \"the game: your axis’s exact success re-derived\"",
+      "ownerPassedUnmutated": true,
+      "bundleHashChanged": true,
+      "ownerFailedMutated": true,
+      "result": "KILLED",
+      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:148:3 › displayed claims › the game: your axis’s exact success re-derived by the Born rule here; INV-1 band on every point; INV-3 at 10000 rounds (848ms)"
+    },
+    {
+      "id": "M07",
+      "what": "the Wilson band is computed with half its radius",
+      "file": "src/rng.ts",
+      "owner": "npx playwright test --project=claims --retries=0 -g \"two coins: the ceiling is ½ \\\\+ ½\\\\|A − B\\\\|\"",
+      "ownerPassedUnmutated": true,
+      "bundleHashChanged": true,
+      "ownerFailedMutated": true,
+      "result": "KILLED",
+      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:117:3 › displayed claims › two coins: the ceiling is ½ + ½|A − B|, every band is a Wilson interval, and no rate line is drawn without its band (529ms)"
+    },
+    {
+      "id": "M08",
+      "what": "INV-1: the rate line is drawn with an empty band",
+      "file": "src/ui/chart.ts",
+      "owner": "npx playwright test --project=claims --retries=0 -g \"two coins: the ceiling is ½ \\\\+ ½\\\\|A − B\\\\|\"",
+      "ownerPassedUnmutated": true,
+      "bundleHashChanged": true,
+      "ownerFailedMutated": true,
+      "result": "KILLED",
+      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:117:3 › displayed claims › two coins: the ceiling is ½ + ½|A − B|, every band is a Wilson interval, and no rate line is drawn without its band (663ms)"
+    },
+    {
+      "id": "M09",
+      "what": "the coins’ total variation distance is halved",
+      "file": "src/quantum/games.ts",
+      "owner": "npx playwright test --project=claims --retries=0 -g \"two coins: the ceiling is ½ \\\\+ ½\\\\|A − B\\\\|\"",
+      "ownerPassedUnmutated": true,
+      "bundleHashChanged": true,
+      "ownerFailedMutated": true,
+      "result": "KILLED",
+      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:117:3 › displayed claims › two coins: the ceiling is ½ + ½|A − B|, every band is a Wilson interval, and no rate line is drawn without its band (558ms)"
+    },
+    {
+      "id": "M10",
+      "what": "the n-copy ceiling uses one copy too many",
+      "file": "src/quantum/games.ts",
+      "owner": "npx playwright test --project=claims --retries=0 -g \"the negative claim: every one-copy check passes\"",
+      "ownerPassedUnmutated": true,
+      "bundleHashChanged": true,
+      "ownerFailedMutated": true,
+      "result": "KILLED",
+      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:262:3 › displayed claims › the negative claim: every one-copy check passes and 25 copies beat the one-copy ceiling anyway (773ms)"
+    },
+    {
+      "id": "M11",
+      "what": "the majority vote is read backwards",
+      "file": "src/quantum/games.ts",
+      "owner": "npx playwright test --project=claims --retries=0 -g \"the negative claim: every one-copy check passes\"",
+      "ownerPassedUnmutated": true,
+      "bundleHashChanged": true,
+      "ownerFailedMutated": true,
+      "result": "KILLED",
+      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:262:3 › displayed claims › the negative claim: every one-copy check passes and 25 copies beat the one-copy ceiling anyway (30.8s)"
+    },
+    {
+      "id": "M12",
+      "what": "negative-claim statement removed from the fixture (§4.1d bite, assertion 3)",
+      "file": "src/ui/mattersPanel.ts",
+      "owner": "npx playwright test --project=claims --retries=0 -g \"the negative claim: every one-copy check passes\"",
+      "ownerPassedUnmutated": true,
+      "bundleHashChanged": true,
+      "ownerFailedMutated": true,
+      "result": "KILLED",
+      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:262:3 › displayed claims › the negative claim: every one-copy check passes and 25 copies beat the one-copy ceiling anyway (5.7s)"
+    },
+    {
+      "id": "M13",
+      "what": "a check inside the fixture not enforced: the one-copy run (§4.1d bite, assertion 2)",
+      "file": "src/ui/mattersPanel.ts",
+      "owner": "npx playwright test --project=claims --retries=0 -g \"the negative claim: every one-copy check passes\"",
+      "ownerPassedUnmutated": true,
+      "bundleHashChanged": true,
+      "ownerFailedMutated": true,
+      "result": "KILLED",
+      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:262:3 › displayed claims › the negative claim: every one-copy check passes and 25 copies beat the one-copy ceiling anyway (30.7s)"
+    },
+    {
+      "id": "M15",
+      "what": "the optimal axis is the eigenvector of the wrong eigenvalue",
+      "file": "src/quantum/helstrom.ts",
+      "owner": "npx vitest run -t \"the projector onto the positive part reaches the ceiling exactly\"",
+      "ownerPassedUnmutated": true,
+      "bundleHashChanged": true,
+      "ownerFailedMutated": true,
+      "result": "KILLED",
+      "evidence": "FAIL  src/quantum/quantum.test.ts > the Holevo–Helstrom ceiling > the projector onto the positive part reaches the ceiling exactly, and lies along p0·r0 − p1·r1"
+    },
+    {
+      "id": "M16",
+      "what": "a strategy’s exact success ignores the priors",
+      "file": "src/quantum/helstrom.ts",
+      "owner": "npx playwright test --project=claims --retries=0 -g \"push it: the priors stay inside the norm \\\\(INV-5\\\\)\"",
+      "ownerPassedUnmutated": true,
+      "bundleHashChanged": true,
+      "ownerFailedMutated": true,
+      "result": "KILLED",
+      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:223:3 › displayed claims › push it: the priors stay inside the norm (INV-5) — p0 = 0.9 gives 0.952769…, not 0.853553…; orthogonal 1, identical and perpendicular ½, prior 1 gives 1 (783ms)"
+    },
+    {
+      "id": "M17",
+      "what": "the game draws the hidden bit fairly whatever the prior",
+      "file": "src/quantum/games.ts",
+      "owner": "npx playwright test --project=claims --retries=0 -g \"push it: the priors stay inside the norm \\\\(INV-5\\\\)\"",
+      "ownerPassedUnmutated": true,
+      "bundleHashChanged": true,
+      "ownerFailedMutated": true,
+      "result": "KILLED",
+      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:223:3 › displayed claims › push it: the priors stay inside the norm (INV-5) — p0 = 0.9 gives 0.952769…, not 0.853553…; orthogonal 1, identical and perpendicular ½, prior 1 gives 1 (776ms)"
+    },
+    {
+      "id": "M14",
+      "what": "gate bite: muted text token darkened below 4.5:1",
+      "file": "src/style.css",
+      "owner": "npx playwright test --project=a11y --retries=0 -g \"dark theme$\"",
+      "ownerPassedUnmutated": true,
+      "bundleHashChanged": true,
+      "ownerFailedMutated": true,
+      "result": "KILLED",
+      "evidence": "✘  1 [a11y] › e2e/a11y.spec.ts:24:3 › no WCAG A/AA violations in dark theme (1.5s)"
+    }
+  ]
+}

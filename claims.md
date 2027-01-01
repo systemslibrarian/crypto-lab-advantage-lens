@@ -22,4 +22,4 @@ Fixture: exhibit 05, "Run one copy, then twenty-five". The pair is |0⟩ and the
 
 ## Mutations
 
-`scripts/mutate.mjs` and `mutations/check-student-challenge.mjs`: counts are in `mutations/observed.json` and `docs/evidence/student-challenge-mutations.json`, written by the runners.
+`scripts/mutate.mjs`: 17 of 17 killed (`mutations/observed.json`). `mutations/check-student-challenge.mjs`: 13 of 13 killed (`docs/evidence/student-challenge-mutations.json`).

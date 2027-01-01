@@ -51,7 +51,7 @@ const owners = {
 /** [name, [[file, before, after], ...]] — each anchor must occur exactly once. */
 const mutations = [
   ["inverted scorer", [[CHALLENGE, "const won = guess === bit;", "const won = guess !== bit;"]]],
-  ["the bit ignores the prior", [[CHALLENGE, "(uniformAt(bytes, 0) < EXERCISES[id].p0 ? 0 : 1)", "(uniformAt(bytes, 0) < 0.5 ? 0 : 1)"]]],
+  ["the bit ignores the prior", [[CHALLENGE, "(uniformAt(bytes, 0) < EXERCISES[id].p0 ? 0 : 1)", "(uniformAt(bytes, 0) < EXERCISES[id].p0 * 0 + 0.5 ? 0 : 1)"]]],
   ["both bits prepare state 0", [[CHALLENGE, "probPlus(densityFromBloch(bit === 0 ? ex.r0 : ex.r1), n)", "probPlus(densityFromBloch(bit === 0 ? ex.r0 : ex.r0), n)"]]],
   ["the axis is not normalised", [[CHALLENGE, "return [v[0] / len, v[1] / len, v[2] / len];", "return [v[0], v[1], v[2]];"]]],
   ["setup reveals the bit by its order", [[CHALLENGE, "return { r0: [...ex.r0], r1: [...ex.r1], p0: ex.p0 } as unknown as WireValue;", "return { r0: [...(bit === 0 ? ex.r0 : ex.r1)], r1: [...(bit === 0 ? ex.r1 : ex.r0)], p0: ex.p0 } as unknown as WireValue;"]]],
