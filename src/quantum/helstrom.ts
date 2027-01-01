@@ -119,3 +119,15 @@ export function bestOnAxis(pair: Pair, axis: Vec3): { success: number; strategy:
 export function measureOnce(rho: Mat2, n: Vec3, u: number): 1 | -1 {
   return u < probPlus(rho, n) ? 1 : -1;
 }
+
+/**
+ * How the equal-prior formula ½ + ¼‖ρ0 − ρ1‖₁ compares with the real ceiling
+ * (review A4). It is the right formula only when p0 = ½. With other priors it
+ * can still give the same number for a particular pair — orthogonal states
+ * give 1 at every prior — but that is a coincidence of the pair, not a reason.
+ */
+export type DroppedPriors = 'equal-priors' | 'coincides' | 'wrong';
+export function droppedPriorsVerdict(p0: number, dropped: number, ceiling: number): DroppedPriors {
+  if (Math.abs(dropped - ceiling) > 1e-9) return 'wrong';
+  return p0 === 0.5 ? 'equal-priors' : 'coincides';
+}

@@ -9,6 +9,7 @@ import {
   SETUP_LIMIT_MESSAGE,
   SETUP_MESSAGE,
   createDistinguishGame,
+  parseAxis,
   uniformAt,
   type ExerciseId,
 } from './distinguish-game';
@@ -129,5 +130,48 @@ describe('The advantage-lens Challenge', () => {
     expect(uniformAt(Uint8Array.from([128, 0, 0, 0, 0, 0, 0, 1]), 0)).toBe(0.5);
     expect(uniformAt(Uint8Array.from([128, 0, 0, 0, 0, 0, 0, 1]), 4)).toBe(1 / 2 ** 32);
     await expect(createDistinguishGame('pure-pair', { randomBytes: () => new Uint8Array(3) })).rejects.toThrow('invalid byte string');
+  });
+
+  /** Review A2 (docs/review-2026-12-31.md). Expected directions by hand: v/|v| in exact arithmetic. */
+  it('A2 extreme finite axes are scaled by their largest component first: unit norm and the right direction, where [MAX_VALUE ×3] once became [0, 0, 0]', async () => {
+    const M = Number.MAX_VALUE;
+    const r3 = 1 / Math.sqrt(3);
+    const r2 = Math.SQRT1_2;
+    const cases: [number[], number[]][] = [
+      [[M, M, M], [r3, r3, r3]],
+      [[M, -M, 0], [r2, -r2, 0]],
+      [[-M, 0, 0], [-1, 0, 0]],
+      [[M, M / 2, 0], [2 / Math.sqrt(5), 1 / Math.sqrt(5), 0]],
+      [[5e-324, 0, 0], [1, 0, 0]],
+      [[0, -5e-324, 5e-324], [0, -r2, r2]],
+      [[1e-200, 1e-200, 1e-200], [r3, r3, r3]],
+      [[1e-13, 0, 0], [1, 0, 0]],
+      [[0, 0, 5], [0, 0, 1]],
+      [[3, 4, 0], [0.6, 0.8, 0]],
+      [[-2, 0, 0], [-1, 0, 0]],
+      [[1, 2, 2], [1 / 3, 2 / 3, 2 / 3]],
+    ];
+    for (const [input, want] of cases) {
+      const axis = parseAxis(input);
+      expect(axis, String(input)).not.toBeNull();
+      expect(Math.abs(Math.hypot(...axis!) - 1), String(input)).toBeLessThan(1e-12);
+      axis!.forEach((x, i) => expect(x, `${input}[${i}]`).toBeCloseTo(want[i], 14));
+    }
+    // Through the game: mixed-pair's state 0, [0, 0.6, 0], along [MAX ×3] gives +1 with probability ½(1 + 0.6/√3) = 0.67320…
+    // The overflowing [0, 0, 0] gave ½ instead, so u = 0.6 told the two apart.
+    for (const [u, outcome] of [[0.6, 1], [0.673, 1], [0.674, -1]] as const) {
+      const g = await createDistinguishGame('mixed-pair', fixed(tape(0.2, u)));
+      expect(await g.oracles.measure([M, M, M]), String(u)).toBe(outcome);
+    }
+  });
+
+  it('A2 fails closed: an all-zero axis (−0 too), NaN and ±Infinity are refused, end the game and stay refused', async () => {
+    for (const bad of [[0, 0, 0], [-0, 0, -0], [Number.NaN, 0, 0], [0, Number.NaN, 1], [Infinity, 0, 0], [-Infinity, 1, 1], [Number.MAX_VALUE, Infinity, 0]]) {
+      expect(parseAxis(bad), String(bad)).toBeNull();
+      const g = await createDistinguishGame('pure-pair', fixed(tape(0.2, 0.2)));
+      await expect(g.oracles.measure(bad), String(bad)).rejects.toThrow(MEASURE_MESSAGE);
+      await expect(g.oracles.measure([0, 0, 1])).rejects.toThrow(MEASURE_MESSAGE);
+      await expect(async () => g.finish(0)).rejects.toThrow(MEASURE_MESSAGE);
+    }
   });
 });

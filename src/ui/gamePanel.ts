@@ -1,5 +1,5 @@
 import { discAxis } from '../quantum/bloch';
-import { playRounds } from '../quantum/games';
+import { crossingText, crossings, playRounds } from '../quantum/games';
 import { helstrom, successOf, type Strategy } from '../quantum/helstrom';
 import { GAME_PRESETS, pairOf, type GamePresetId } from '../quantum/scenarios';
 import { DEFAULT_RNG } from '../rng';
@@ -47,8 +47,7 @@ export function renderGamePanel(root: HTMLElement): void {
     const res = playRounds(p, s, rounds, DEFAULT_RNG);
     lastGameAxis = axisDeg();
     const agrees = res.lo <= theory + 1e-12 && theory <= res.hi + 1e-12;
-    const above = res.checkpoints.filter((c) => c.rate > ceiling);
-    const bandAbove = res.checkpoints.filter((c) => c.lo > ceiling);
+    const cross = crossings(res.checkpoints, ceiling);
     const optimal = ceiling - theory < 1e-9;
     out.replaceChildren(
       h('dl', { class: 'readout', id: 'gm-readout' },
@@ -58,13 +57,15 @@ export function renderGamePanel(root: HTMLElement): void {
         h('dt', {}, 'The ceiling (named in exhibit 03)'), h('dd', { 'data-field': 'ceiling' }, prob(ceiling)),
       ),
       runningChart(res.checkpoints, { id: 'gm-chart', ceiling, theory, ceilingLabel: 'the ceiling', what: 'The game', bandLabel: '99.9% Wilson band' }),
-      above.length > 0
-        ? h('p', { class: 'callout callout-info', id: 'gm-above', 'data-above': String(above.length), 'data-band-above': String(bandAbove.length) },
-            `At ${above.length} of ${res.checkpoints.length} checkpoints the running rate sits above the ceiling. That is chance, not a broken bound: ${bandAbove.length === 0 ? 'at every one of them the band still reaches down to the ceiling.' : `at ${bandAbove.length} of them even the 99.9% band sits above it, which a theorem-respecting game does about once in a thousand looks — the rate falls back as rounds accumulate.`}`)
+      cross.rateAbove > 0
+        ? h('p', {
+            class: 'callout callout-info', id: 'gm-above', 'data-above': String(cross.rateAbove), 'data-band-above': String(cross.bandAbove),
+            'data-final-above': String(cross.finalRateAbove), 'data-final-band-above': String(cross.finalBandAbove), 'data-looks': String(cross.looks),
+          }, crossingText(cross))
         : '',
       agrees
         ? verdict('pass', `AGREES — your axis’s exact success, ${prob(theory)}, lies inside the measured interval. ${optimal ? 'Your axis reaches the ceiling: no axis does better.' : `It is ${prob(ceiling - theory)} below the ceiling.`}`)
-        : verdict('alarm', `OUTSIDE THE BAND — the interval ${prob(res.lo)} to ${prob(res.hi)} misses the exact ${prob(theory)}. At 99.9% this happens about once in a thousand runs; play again.`),
+        : verdict('alarm', `OUTSIDE THE BAND — the interval ${prob(res.lo)} to ${prob(res.hi)} misses the exact ${prob(theory)}. A nominal 99.9% interval misses about once in a thousand runs at a single look, and more often if you keep playing until it does; play again.`),
       rawData('gm-raw', 'The run as data', {
         r0: p.r0, r1: p.r1, p0: p.p0, axisDeg: axisDeg(), axis: s.axis, rule: '+ means state 0',
         theory, ceiling, rounds, wins: res.wins, counts: res.counts, bandZ: 3.2905267314919255, checkpoints: res.checkpoints,
@@ -97,7 +98,7 @@ export function renderGamePanel(root: HTMLElement): void {
       ),
     ),
     out,
-    note('info', 'The measurement outcome is sampled from the Born rule, Pr[+] = Tr(Π₊ρ), on the actual 2×2 density matrix of the state, with crypto.getRandomValues. The band is a Wilson interval at 99.9%, drawn wide because a running rate is looked at many times.'),
+    note('info', 'The measurement outcome is sampled from the Born rule, Pr[+] = Tr(Π₊ρ), on the actual 2×2 density matrix of the state, with crypto.getRandomValues. Each point’s band is a nominal 99.9% pointwise Wilson interval, drawn wide because a running rate is looked at many times — but it is not a simultaneous band: repeated looks increase the chance of a crossing. The ceiling bounds the probability of success, not the rate one run measures.'),
     threatModel({
       attacker: 'A distinguisher who knows both states and holds one copy of the qubit.',
       access: 'One projective measurement along an axis of the disc, and its outcome.',

@@ -69,15 +69,30 @@ def uniform(data, offset):
 
 
 def parse_axis(value):
-    """A unit axis, or None unless value is three finite numbers with nonzero length."""
+    """A unit axis, or None unless value is three finite numbers, not all zero.
+
+    The page's parseAxis contract: divide by the largest absolute component
+    first, so the length lies in [1, sqrt(3)] and can neither overflow (three
+    coordinates near 1.8e308 once gave length inf and the axis [0, 0, 0]) nor
+    underflow (x * x of 1e-200 is 0.0). An int too large for a float is not a
+    finite number here: it is refused, not raised as OverflowError.
+    """
     if type(value) is not list or len(value) != 3:
         return None
-    if not all(type(x) in (int, float) and math.isfinite(x) for x in value):
+    if not all(type(x) in (int, float) for x in value):
         return None
-    length = math.sqrt(sum(x * x for x in value))
-    if not length > 1e-12:
+    try:
+        xs = [float(x) for x in value]
+    except OverflowError:
         return None
-    return [x / length for x in value]
+    if not all(math.isfinite(x) for x in xs):
+        return None
+    m = max(abs(x) for x in xs)
+    if not m > 0:
+        return None
+    u = [x / m for x in xs]
+    length = math.sqrt(sum(x * x for x in u))
+    return [x / length for x in u]
 
 
 class DistinguishGame:

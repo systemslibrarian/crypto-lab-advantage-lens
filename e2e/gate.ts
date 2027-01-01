@@ -706,6 +706,11 @@ export async function driveAllStates(page: Page, theme: string): Promise<void> {
   await page.locator('#pu-run').click();
   await expect(page.locator('#pu-out .verdict[data-verdict]')).toHaveCount(1);
   await scanAt('Push: unequal priors');
+  await page.locator('#pu-case').selectOption('orthogonal');
+  await page.locator('#pu-p0').fill('0.9');
+  await page.locator('#pu-run').click();
+  await expect(page.locator('#pu-readout [data-field="dropped"][data-dropped="coincides"]')).toHaveCount(1);
+  await scanAt('Push: orthogonal states, unequal priors (the formulas coincide)');
 
   // ── Why it matters: the negative-claim fixture ──────────────────────────
   await openTab(page, /Why it matters/, '#panel-matters');

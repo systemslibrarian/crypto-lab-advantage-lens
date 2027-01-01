@@ -1,0 +1,33 @@
+overlap F = 0.96193976625564338  cos^2(pi/16) = 0.96193976625564338
+one-copy optimum           0.59754516100806413
+optimal axis               ['-0.980785280403', '0.0', '0.195090322016']  q0 = 0.59754516100806413  q1 = 0.59754516100806413
+25-copy majority (DP)      0.84009710183465336
+n = 1: joint optimum, explicit 2^1 tensor product 0.597545161008064   closed form 0.597545161008064
+n = 2: joint optimum, explicit 2^2 tensor product 0.636630785418256   closed form 0.636630785418256
+n = 3: joint optimum, explicit 2^3 tensor product 0.665748371335473   closed form 0.665748371335473
+n = 4: joint optimum, explicit 2^4 tensor product 0.689583676524996   closed form 0.689583676524996
+n = 5: joint optimum, explicit 2^5 tensor product 0.709973972306061   closed form 0.709973972306061
+n = 6: joint optimum, explicit 2^6 tensor product 0.727872962873208   closed form 0.727872962873208
+n = 7: joint optimum, explicit 2^7 tensor product 0.743854109311518   closed form 0.743854109311518
+n = 8: joint optimum, explicit 2^8 tensor product 0.758295644297710   closed form 0.758295644297710
+n = 9: joint optimum, explicit 2^9 tensor product 0.771463528657955   closed form 0.771463528657954
+25-copy joint optimum (Gram) 0.89400177444551261
+
+asymmetric mixed pair [0,0,0.9] vs [0,0,-0.3], p0 = 0.5
+  one-copy optimum 0.8  axis ['0.0', '0.0', '1.0']  q0 0.95  q1 0.65
+  n =  1: p0*Tail(q0) + p1*Tail(q1) = 0.8   enumerated 0.8   averaged Tail = 0.8
+  n =  3: p0*Tail(q0) + p1*Tail(q1) = 0.8555   enumerated 0.8555   averaged Tail = 0.896
+  n =  5: p0*Tail(q0) + p1*Tail(q1) = 0.88183625   enumerated 0.88183625   averaged Tail = 0.94208
+  n = 25: p0*Tail(q0) + p1*Tail(q1) = 0.969777543198534   enumerated (not enumerated)   averaged Tail = 0.999630951965444
+mixed pair [0.3,-0.2,0.5] vs [-0.1,0.7,0.2], p0 = 0.4
+  one-copy optimum 0.768700576850888  axis ['0.334945317404', '-0.930403659456', '0.148864585513']  q0 0.680498309934461  q1 0.827502088128506
+  n =  1: p0*Tail(q0) + p1*Tail(q1) = 0.768700576850888   enumerated 0.768700576850888   averaged Tail = 0.768700576850888
+  n =  3: p0*Tail(q0) + p1*Tail(q1) = 0.856193896797173   enumerated 0.856193896797173   averaged Tail = 0.864250501979064
+  n =  5: p0*Tail(q0) + p1*Tail(q1) = 0.900694503065006   enumerated 0.900694503065006   averaged Tail = 0.915216832042433
+  n = 25: p0*Tail(q0) + p1*Tail(q1) = 0.98813022619196   enumerated (not enumerated)   averaged Tail = 0.998406274432039
+the fixture, p0 = 0.5
+  one-copy optimum 0.597545161008064  axis ['-0.980785280403', '0.0', '0.195090322016']  q0 0.597545161008064  q1 0.597545161008064
+  n =  1: p0*Tail(q0) + p1*Tail(q1) = 0.597545161008064   enumerated 0.597545161008064   averaged Tail = 0.597545161008064
+  n =  3: p0*Tail(q0) + p1*Tail(q1) = 0.644461445697797   enumerated 0.644461445697797   averaged Tail = 0.644461445697797
+  n =  5: p0*Tail(q0) + p1*Tail(q1) = 0.678309425643816   enumerated 0.678309425643816   averaged Tail = 0.678309425643816
+  n = 25: p0*Tail(q0) + p1*Tail(q1) = 0.840097101834653   enumerated (not enumerated)   averaged Tail = 0.840097101834653

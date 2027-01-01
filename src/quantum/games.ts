@@ -6,10 +6,17 @@
  */
 import { wilson, type Rng } from '../rng';
 import { densityFromBloch, traceOfProduct, type Mat2 } from './matrix';
-import { guessOf, helstrom, measureOnce, successOf, type Pair, type Strategy } from './helstrom';
+import { guessOf, helstrom, measureOnce, probPlus, successOf, type Pair, type Strategy } from './helstrom';
 
-/** z for a two-sided 99.9% interval. The running charts are looked at many times, so each point gets a wide band. */
+/**
+ * z for a nominal two-sided 99.9% Wilson interval. It is applied POINTWISE, at
+ * each checkpoint on its own: it is not a simultaneous band. The running charts
+ * are looked at many times, and repeated looks increase the chance that some
+ * checkpoint's band misses the true value (review A1, docs/review-2026-12-31.md).
+ */
 export const BAND_Z = 3.2905267314919255;
+/** The nominal chance, at one look, that a band lies wholly ABOVE the true value: half of 1 − 99.9%. */
+export const ONE_SIDED_MISS = 0.0005;
 /** z for the usual two-sided 95% interval. */
 export const Z95 = 1.959963984540054;
 
@@ -53,6 +60,57 @@ function tally(rounds: number, play: () => boolean, z = BAND_Z): Omit<RoundsResu
   }
   const { lo, hi } = wilson(wins, rounds, z);
   return { rounds, wins, rate: wins / rounds, lo, hi, checkpoints };
+}
+
+/** Where a run's running rate, and its whole band, sit above a ceiling. */
+export interface Crossings {
+  /** Checkpoints looked at. */
+  readonly looks: number;
+  /** Checkpoints whose running rate lies above the ceiling. */
+  readonly rateAbove: number;
+  /** Checkpoints whose whole band (its lower end too) lies above the ceiling. */
+  readonly bandAbove: number;
+  readonly finalRateAbove: boolean;
+  readonly finalBandAbove: boolean;
+  /**
+   * Union (Bonferroni) bound over the looks: if the true success is at or below
+   * the ceiling, the nominal chance that SOME band lies wholly above it is at
+   * most looks × ONE_SIDED_MISS. It holds however the looks are correlated; it
+   * is nominal because each Wilson interval's coverage is itself approximate.
+   */
+  readonly unionBound: number;
+}
+
+/** Count the crossings of every checkpoint, the final one included. */
+export function crossings(checkpoints: readonly Checkpoint[], ceiling: number): Crossings {
+  const last = checkpoints.at(-1);
+  return {
+    looks: checkpoints.length,
+    rateAbove: checkpoints.filter((c) => c.rate > ceiling).length,
+    bandAbove: checkpoints.filter((c) => c.lo > ceiling).length,
+    finalRateAbove: last !== undefined && last.rate > ceiling,
+    finalBandAbove: last !== undefined && last.lo > ceiling,
+    unionBound: Math.min(1, checkpoints.length * ONE_SIDED_MISS),
+  };
+}
+
+const pct = (x: number): string => `${(100 * x).toFixed(1)}%`;
+
+/**
+ * What a crossing means, in words, or '' when the rate never sat above the
+ * ceiling. The ceiling bounds a probability, not the proportion one run
+ * measures, so nothing here says the rate must come back under it.
+ */
+export function crossingText(c: Crossings): string {
+  if (c.rateAbove === 0) return '';
+  const where = `At ${c.rateAbove} of ${c.looks} checkpoints${c.finalRateAbove ? ', the last one included,' : ''} the running rate sits above the ceiling.`;
+  const why = 'The ceiling bounds the probability of success, not the proportion one run measures, so a rate can sit above it — and a run can end above it — by chance.';
+  const band = 'Each band is a nominal 99.9% pointwise Wilson interval: it is built for one look at one checkpoint, and repeated looks increase the chance of a crossing.';
+  const bandNote =
+    c.bandAbove === 0
+      ? 'Here every band still reaches down to the ceiling.'
+      : `At ${c.bandAbove} of them${c.finalBandAbove ? ', the last one included,' : ''} even the band lies wholly above it. Over ${c.looks} looks, a union bound puts the nominal chance of that in a correct game at no more than ${c.looks} × 0.05% = ${pct(c.unionBound)}: rare, not impossible. The theorem is proved, so play again; a crossing that keeps coming back would point to a bug, not a beaten bound.`;
+  return `${where} ${why} ${band} ${bandNote}`;
 }
 
 /** N rounds of the qubit game: a hidden bit by the prior, its state measured once with `strategy`, one guess. */
@@ -121,16 +179,44 @@ export function collectiveCeiling(F: number, n: number): number {
   return 0.5 + 0.5 * Math.sqrt(Math.max(0, 1 - F ** n));
 }
 
-/** Pr[Binomial(n, p) > n/2], n odd: a majority of n independent one-copy guesses is right. */
-export function majorityExact(p: number, n: number): number {
-  if (n % 2 !== 1) throw new RangeError('majority voting needs an odd number of copies');
+/** Pr[Binomial(n, q) > n/2], n odd: more than half of n independent votes, each right with probability q, are right. */
+export function binomialTail(q: number, n: number): number {
+  if (!Number.isInteger(n) || n < 1 || n % 2 !== 1) throw new RangeError('majority voting needs an odd number of copies');
   let total = 0;
   let coef = 1; // C(n, k), built up from k = 0
   for (let k = 0; k <= n; k++) {
     if (k > 0) coef = (coef * (n - k + 1)) / k;
-    if (k > n / 2) total += coef * p ** k * (1 - p) ** (n - k);
+    if (k > n / 2) total += coef * q ** k * (1 - q) ** (n - k);
   }
   return total;
+}
+
+export interface MajorityExact {
+  /** Pr[one copy votes 0 | state 0]. */
+  readonly q0: number;
+  /** Pr[one copy votes 1 | state 1]. */
+  readonly q1: number;
+  /** p0·Tail(n, q0) + p1·Tail(n, q1). */
+  readonly success: number;
+}
+
+/**
+ * The exact success of majority voting over n copies, each measured on its own
+ * with `strategy` (review A3). Every copy comes from the SAME hidden bit, so
+ * the votes are independent only given the bit: each right with probability
+ * q0 when the bit is 0 and q1 when it is 1. The success is therefore
+ *     p0·Tail(n, q0) + p1·Tail(n, q1),
+ * not Tail(n, p0·q0 + p1·q1). The two agree when q0 = q1 — as for the
+ * equal-prior pure-state fixture — and differ otherwise.
+ */
+export function majorityExact(pair: Pair, strategy: Strategy, n: number): MajorityExact {
+  const right = (rho: Mat2, bit: 0 | 1): number => {
+    const plus = strategy.axis === null ? 1 : probPlus(rho, strategy.axis);
+    return (strategy.onPlus === bit ? plus : 0) + (strategy.onMinus === bit ? 1 - plus : 0);
+  };
+  const q0 = right(densityFromBloch(pair.r0), 0);
+  const q1 = right(densityFromBloch(pair.r1), 1);
+  return { q0, q1, success: pair.p0 * binomialTail(q0, n) + (1 - pair.p0) * binomialTail(q1, n) };
 }
 
 export interface MajorityResult {
@@ -142,13 +228,13 @@ export interface MajorityResult {
   readonly hi: number;
   /** The one-copy success of the strategy each copy is measured with. */
   readonly perCopy: number;
+  /** Its exact majority success, from the conditional rates q0 and q1. */
+  readonly exact: MajorityExact;
 }
 
-/** `games` games: a fair hidden bit, `copies` copies of its state, each measured with the one-copy Helstrom strategy, majority vote. */
-export function playMajority(pair: Pair, copies: number, games: number, rng: Rng, z = BAND_Z): MajorityResult {
-  const h = helstrom(pair);
-  const strategy = h.optimal;
-  const rho: [Mat2, Mat2] = [h.rho0, h.rho1];
+/** `games` games: a hidden bit by the prior, `copies` copies of its state, each measured with `strategy` (by default the one-copy Helstrom strategy), majority vote. */
+export function playMajority(pair: Pair, copies: number, games: number, rng: Rng, z = BAND_Z, strategy: Strategy = helstrom(pair).optimal): MajorityResult {
+  const rho: [Mat2, Mat2] = [densityFromBloch(pair.r0), densityFromBloch(pair.r1)];
   let wins = 0;
   for (let g = 0; g < games; g++) {
     const bit: 0 | 1 = rng() < pair.p0 ? 0 : 1;
@@ -161,5 +247,5 @@ export function playMajority(pair: Pair, copies: number, games: number, rng: Rng
     if (guess === bit) wins++;
   }
   const { lo, hi } = wilson(wins, games, z);
-  return { copies, games, wins, rate: wins / games, lo, hi, perCopy: successOf(pair, strategy) };
+  return { copies, games, wins, rate: wins / games, lo, hi, perCopy: successOf(pair, strategy), exact: majorityExact(pair, strategy, copies) };
 }

@@ -178,9 +178,9 @@ export function mountAdvantageChallenge(panel: HTMLElement): void {
       title: 'A classroom experiment',
       steps: [
         'Before running, compute the Helstrom value ½ + ½‖p0ρ0 − p1ρ1‖₁ for each exercise, by hand or with exhibit 04.',
-        'Run the starter, the worked program and the control on each exercise. Does every Wilson interval sit at or below your value?',
+        'Run the starter, the worked program and the control on each exercise. Does each Wilson interval reach down to your value? Each is a nominal 95% interval for one run, so over many runs expect an occasional miss by chance.',
         'In prior-wins the worked program never measures. Explain why, from the eigenvalues of 0.9ρ0 − 0.1ρ1.',
-        'Exhibit 05 gives an adversary 25 copies. Say why the ceiling you computed no longer applies.',
+        'Exhibit 05 gives an adversary 25 copies. Say why the one-copy ceiling you computed does not bound that experiment, and what the theorem says about the 25-copy state instead.',
       ],
       handIn: 'Hand in your Python program, your predictions, the measured success rates with their intervals, and one paragraph on what the Helstrom ceiling does and does not bound.',
       link: { href: 'https://github.com/systemslibrarian/crypto-lab-advantage-lens/blob/main/docs/attack-challenge.md', label: 'Instructor and student worksheet' },

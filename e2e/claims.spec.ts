@@ -113,6 +113,28 @@ async function checkRun(page: Page, chartId: string, cps: Cp[], rounds: number, 
   expect(bandPts).toBe(2 * cps.length);
 }
 
+/** A1: the crossing counts recomputed here; the callout appears exactly when the rate crosses, and says pointwise. */
+async function checkCrossings(page: Page, cps: Cp[], ceiling: number): Promise<void> {
+  const above = cps.filter((c) => c.wins / c.n > ceiling).length;
+  const bandAbove = cps.filter((c) => wilson(c.wins, c.n)[0] > ceiling).length;
+  const callout = page.locator('#gm-above');
+  if (above === 0) {
+    await expect(callout).toHaveCount(0);
+    return;
+  }
+  await expect(callout).toHaveAttribute('data-above', String(above));
+  await expect(callout).toHaveAttribute('data-band-above', String(bandAbove));
+  await expect(callout).toHaveAttribute('data-looks', String(cps.length));
+  const last = cps.at(-1)!;
+  await expect(callout).toHaveAttribute('data-final-above', String(last.wins / last.n > ceiling));
+  await expect(callout).toHaveAttribute('data-final-band-above', String(wilson(last.wins, last.n)[0] > ceiling));
+  await expect(callout).toContainText('nominal 99.9% pointwise Wilson interval');
+  await expect(callout).toContainText('repeated looks increase the chance of a crossing');
+  await expect(callout).toContainText('not the proportion one run measures');
+  if (bandAbove > 0) await expect(callout).toContainText(`${cps.length} × 0.05% = ${(100 * Math.min(1, cps.length * 0.0005)).toFixed(1)}%`);
+  else await expect(callout).toContainText('every band still reaches down to the ceiling');
+}
+
 test.describe('displayed claims', () => {
   test('two coins: the ceiling is ½ + ½|A − B|, every band is a Wilson interval, and no rate line is drawn without its band', async ({ page }) => {
     await boot(page, 'dark');
@@ -157,9 +179,7 @@ test.describe('displayed claims', () => {
     expect(d.theory).toBeCloseTo(0.75, 12);
     expect(d.ceiling).toBeCloseTo(0.5 + traceNormOf(diffOf(0.5, d.r0, d.r1)) / 2, 12);
     await checkRun(page, 'gm-chart', d.checkpoints, d.rounds, d.wins);
-    const above = d.checkpoints.filter((c) => c.rate > d.ceiling).length;
-    if (above > 0) await expect(page.locator('#gm-above')).toHaveAttribute('data-above', String(above));
-    else await expect(page.locator('#gm-above')).toHaveCount(0);
+    await checkCrossings(page, d.checkpoints, d.ceiling);
     // 10000 rounds at the optimal axis, 315°: the exact success equals the ceiling, and the sample agrees.
     await page.locator('#gm-axis').evaluate((el) => {
       (el as HTMLInputElement).value = '315';
@@ -175,6 +195,11 @@ test.describe('displayed claims', () => {
     expect(e.theory).toBeCloseTo(exact, 12);
     expect(Math.abs(e.wins / e.rounds - exact)).toBeLessThan(4.5 * Math.sqrt((exact * (1 - exact)) / e.rounds));
     await checkRun(page, 'gm-chart', e.checkpoints, e.rounds, e.wins);
+    await checkCrossings(page, e.checkpoints, e.ceiling);
+    // A1: the bands are called pointwise, and nothing says the rate must come back under the ceiling.
+    await expect(page.locator('#panel-game')).toContainText('nominal 99.9% pointwise Wilson interval');
+    const body = (await page.locator('body').textContent()) ?? '';
+    expect(body).not.toMatch(/falls? back|once in a thousand looks/);
     // No-op guard: an input event that leaves the slider at 315 keeps the fresh result.
     await page.locator('#gm-axis').dispatchEvent('input');
     await expect(page.locator('#gm-out .verdict[data-verdict]')).toHaveCount(1);
@@ -254,8 +279,39 @@ test.describe('displayed claims', () => {
       expect(d.hi).toBeCloseTo(hi, 12);
       if (want.theory === 1) expect(d.wins).toBe(d.rounds);
       else expect(Math.abs(d.wins / d.rounds - want.theory)).toBeLessThan(4.5 * Math.sqrt((want.theory * (1 - want.theory)) / d.rounds));
+      await expect(page.locator('#pu-readout [data-field="dropped"]')).toHaveAttribute('data-dropped', id === 'priors' || id === 'prior-one' ? 'wrong' : 'equal-priors');
       // Guard against a probability printed above 1.
       for (const t of await page.locator('#pu-readout dd').allTextContents()) for (const m of t.matchAll(/\b1\.0*[1-9]\d*/g)) throw new Error(`printed ${m[0]}`);
+    }
+  });
+
+  test('push it, review A4: orthogonal states with p0 = 0.9 — the equal-prior formula coincides for this pair, and the page does not say the priors are equal', async ({ page }) => {
+    await boot(page, 'dark');
+    await openTab(page, /Push it/);
+    type Data = { case: string; r0: V; r1: V; p0: number; ceiling: number; droppedPriors: number; droppedKind: string };
+    const dropped = page.locator('#pu-readout [data-field="dropped"]');
+    for (const [id, p0, kind] of [['orthogonal', '0.9', 'coincides'], ['orthogonal', '0.5', 'equal-priors'], ['priors', '0.9', 'wrong'], ['orthogonal', '0.2', 'coincides']] as const) {
+      await page.locator('#pu-case').selectOption(id);
+      await page.locator('#pu-p0').fill(p0);
+      await page.locator('#pu-run').click();
+      await expect.poll(async () => { const d = await raw<Data>(page, 'pu-raw'); return `${d.case}:${d.p0}`; }).toBe(`${id}:${Number(p0)}`);
+      const d = await raw<Data>(page, 'pu-raw');
+      // Both numbers recomputed here: the weighted norm by Jacobi, the dropped form from ‖ρ0 − ρ1‖₁ (diffOf weights by ½, so ×2).
+      const ceiling = 0.5 + traceNormOf(diffOf(d.p0, d.r0, d.r1)) / 2;
+      const droppedHere = 0.5 + (traceNormOf(diffOf(0.5, d.r0, d.r1)) * 2) / 4;
+      expect(d.ceiling).toBeCloseTo(ceiling, 12);
+      expect(d.droppedPriors).toBeCloseTo(droppedHere, 12);
+      if (id === 'orthogonal') {
+        expect(ceiling).toBeCloseTo(1, 12);
+        expect(droppedHere).toBeCloseTo(1, 12);
+      }
+      await expect(dropped).toHaveAttribute('data-dropped', kind);
+      expect(d.droppedKind).toBe(kind);
+      if (kind === 'coincides') {
+        await expect(dropped).toContainText('coincides for this pair; not generally valid');
+        await expect(dropped).not.toContainText('because the priors are equal');
+      } else if (kind === 'equal-priors') await expect(dropped).toContainText('because the priors are equal');
+      else await expect(dropped).toContainText('wrong for these priors');
     }
   });
 
@@ -272,8 +328,9 @@ test.describe('displayed claims', () => {
     await expect(out.locator('[data-enforced="false"]')).toHaveCount(0);
     type Data = {
       r0: V; r1: V; overlap: number;
-      oneCopy: { ceiling: number; traceNormEigen: number; traceNormBloch: number; rounds: number; wins: number; lo: number; hi: number };
-      copies: { n: number; games: number; wins: number; lo: number; hi: number; majorityExact: number; ceiling: number };
+      oneCopy: { ceiling: number; traceNormEigen: number; traceNormBloch: number; axis: V; rounds: number; wins: number; lo: number; hi: number };
+      copies: { n: number; games: number; wins: number; lo: number; hi: number; q0: number; q1: number; majorityExact: number; ceiling: number; ceilingKind: string };
+      identical: { overlap: number; ceiling: number };
       table: { n: number; collective: number; majority: number }[];
     };
     const d = await raw<Data>(page, 'wm-raw');
@@ -303,7 +360,14 @@ test.describe('displayed claims', () => {
       }
       return s;
     };
+    // A3: each copy's conditional success from the published axis, by the Born rule here; then p0·Tail(q0) + p1·Tail(q1).
+    const q0 = born(d.r0, d.oneCopy.axis);
+    const q1 = 1 - born(d.r1, d.oneCopy.axis);
+    expect(d.copies.q0).toBeCloseTo(q0, 12);
+    expect(d.copies.q1).toBeCloseTo(q1, 12);
+    expect(d.copies.majorityExact).toBeCloseTo(0.5 * maj(q0, 25) + 0.5 * maj(q1, 25), 12);
     expect(d.copies.majorityExact).toBeCloseTo(maj(d.oneCopy.ceiling, 25), 12);
+    d.table.forEach((row) => expect(row.majority, `n = ${row.n}`).toBeCloseTo(0.5 * maj(q0, row.n) + 0.5 * maj(q1, row.n), 12));
     expect(d.copies.majorityExact).toBeCloseTo(0.8400971018346536, 12);
     expect(d.copies.ceiling).toBeCloseTo(0.8940017744455127, 12);
     const [lo, hi] = wilson(d.copies.wins, d.copies.games);
@@ -315,7 +379,20 @@ test.describe('displayed claims', () => {
     // 3. The limitation is stated, visibly.
     const claim = out.locator('.negative-claim[data-claim="negative"]');
     await expect(claim).toBeVisible();
-    await expect(claim).toContainText('The Helstrom ceiling bounds an adversary who holds one copy of the state.');
+    await expect(claim).toContainText('The one-copy numerical ceiling does not bound the many-copy experiment');
     await expect(claim).toContainText('twenty-five copies, each measured on its own and majority-voted, still beat it');
+    // A5: the theorem still applies — to the tensor-product state — and identical states never become distinguishable.
+    await expect(claim).toContainText('The Holevo–Helstrom theorem still applies');
+    await expect(claim).toContainText('tensor product ρ_b⊗25');
+    await expect(claim).toContainText('identical states stay indistinguishable at ½ however many copies there are');
+    await expect(claim).not.toContainText('says nothing about');
+    expect(d.identical.overlap).toBe(1);
+    expect(d.identical.ceiling).toBe(0.5);
+    await expect(out.locator('[data-field="identical-ceiling"]')).toContainText('0.5000');
+    // The joint optimum is labelled analytic, not implemented.
+    expect(d.copies.ceilingKind).toBe('analytic, not implemented');
+    await expect(out.locator('[data-field="many-ceiling"]')).toContainText('analytic');
+    await expect(out.locator('[data-field="many-ceiling"]')).toContainText('does not implement');
+    await expect(out.locator('#wm-table thead')).toContainText('analytic, not implemented');
   });
 });

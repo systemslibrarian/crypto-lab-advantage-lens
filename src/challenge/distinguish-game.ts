@@ -54,12 +54,26 @@ export function outcomeProbability(id: ExerciseId, bit: 0 | 1, n: Vec3): number 
   return probPlus(densityFromBloch(bit === 0 ? ex.r0 : ex.r1), n);
 }
 
-/** A unit axis from what the program sent, or null when it is not three finite numbers with nonzero length. */
+/**
+ * A unit axis from what the program sent, or null when it is not three finite
+ * numbers, not all zero.
+ *
+ * The vector is first divided by its largest absolute component (review A2).
+ * Without that step Math.hypot overflows for large finite coordinates —
+ * [MAX_VALUE, MAX_VALUE, MAX_VALUE] has length Infinity — and the "normalised"
+ * axis came out [0, 0, 0], which is no measurement axis at all. After scaling,
+ * one component is ±1 and the rest lie in [−1, 1], so the length lies in
+ * [1, √3]: it can neither overflow nor underflow, and every nonzero finite
+ * vector — subnormal ones too — gets a unit axis. The Python kit's parse_axis
+ * does the same.
+ */
 export function parseAxis(v: unknown): Vec3 | null {
   if (!Array.isArray(v) || v.length !== 3 || !v.every((x) => typeof x === 'number' && Number.isFinite(x))) return null;
-  const len = Math.hypot(v[0], v[1], v[2]);
-  if (!(len > 1e-12)) return null;
-  return [v[0] / len, v[1] / len, v[2] / len];
+  const m = Math.max(Math.abs(v[0]), Math.abs(v[1]), Math.abs(v[2]));
+  if (!(m > 0)) return null;
+  const u: Vec3 = [v[0] / m, v[1] / m, v[2] / m];
+  const len = Math.hypot(u[0], u[1], u[2]);
+  return [u[0] / len, u[1] / len, u[2] / len];
 }
 
 const fmt = (x: number): string => (Number.isInteger(x) ? String(x) : x.toFixed(4));

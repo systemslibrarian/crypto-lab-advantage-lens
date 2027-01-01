@@ -61,6 +61,6 @@
     "doi": "10.1103/PhysRevLett.98.160501",
     "catalogId": null,
     "checkedUtc": "2026-12-31",
-    "note": "Why it matters: With many copies the error probability falls exponentially, at a rate given by the quantum Chernoff bound — the reason a one-copy ceiling says nothing about an adversary holding many copies."
+    "note": "Why it matters: With many copies of two distinct states the error probability falls exponentially, at a rate given by the quantum Chernoff bound — the reason the one-copy numerical ceiling does not bound the many-copy experiment."
   }
 ]

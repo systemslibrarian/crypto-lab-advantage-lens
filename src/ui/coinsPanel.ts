@@ -55,7 +55,7 @@ export function renderCoinsPanel(root: HTMLElement): void {
       runningChart(res.checkpoints, { id: 'cn-chart', ceiling, theory, ceilingLabel: 'the ceiling, ½ + ½ × distance', what: 'Two coins', bandLabel: '99.9% Wilson band' }),
       agrees
         ? verdict('pass', `AGREES — the exact success of your rule, ${prob(theory)}, lies inside the measured 99.9% interval. ${theory >= ceiling - 1e-12 ? 'Your rule is the best one: it reaches the ceiling.' : `The best rule would reach ${prob(ceiling)}.`}`)
-        : verdict('alarm', `OUTSIDE THE BAND — the measured interval ${prob(res.lo)} to ${prob(res.hi)} misses the exact ${prob(theory)}. At 99.9% this happens about once in a thousand runs; run again.`),
+        : verdict('alarm', `OUTSIDE THE BAND — the measured interval ${prob(res.lo)} to ${prob(res.hi)} misses the exact ${prob(theory)}. A nominal 99.9% interval misses about once in a thousand runs at a single look, and more often over repeated runs; run again.`),
       rawData('cn-raw', 'The run as data', { a: A, b: B, rule: r, tv, ceiling, theory, rounds, wins: res.wins, counts: res.counts, bandZ: 3.2905267314919255, checkpoints: res.checkpoints }),
     );
     out.querySelector('.verdict')?.setAttribute('data-verdict', agrees ? 'agrees' : 'outside-band');

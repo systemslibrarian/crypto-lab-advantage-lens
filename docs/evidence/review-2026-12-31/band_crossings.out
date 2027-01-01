@@ -1,0 +1,10 @@
+Part 1 — one look, exact: Pr[the band lies wholly above the true success]
+  n =    20: 0.000000   (nominal one-sided rate 0.000500)
+  n =   100: 0.000130   (nominal one-sided rate 0.000500)
+  n =  1000: 0.000309   (nominal one-sided rate 0.000500)
+  n = 10000: 0.000460   (nominal one-sided rate 0.000500)
+
+Part 2 — the page's looks, simulated (200,000 runs each, seed 20261231)
+  n =   100, 47 looks: some band wholly above 0.00022; final band above 0.00017; rate above at some look 0.968; union bound 47 x 0.0005 = 0.024
+  n =  1000, 63 looks: some band wholly above 0.00224; final band above 0.00035; rate above at some look 0.988; union bound 63 x 0.0005 = 0.032
+  n = 10000, 69 looks: some band wholly above 0.00468; final band above 0.00051; rate above at some look 0.995; union bound 69 x 0.0005 = 0.035

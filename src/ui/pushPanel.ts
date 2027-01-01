@@ -1,6 +1,6 @@
 import { discAxis, weightedBlochNorm } from '../quantum/bloch';
 import { playRounds } from '../quantum/games';
-import { helstrom, successOf, type Pair, type Strategy } from '../quantum/helstrom';
+import { droppedPriorsVerdict, helstrom, successOf, type DroppedPriors, type Pair, type Strategy } from '../quantum/helstrom';
 import { hermitianEigenvalues, traceNorm, weightedDifference } from '../quantum/matrix';
 import { PUSH_CASES, type PushCaseId } from '../quantum/scenarios';
 import { DEFAULT_RNG } from '../rng';
@@ -11,6 +11,12 @@ import { num, prob } from './fmt';
 import { matrixTable } from './revealPanel';
 
 const ROUNDS = 10000;
+
+const DROPPED_TEXT: Record<DroppedPriors, string> = {
+  wrong: 'wrong for these priors',
+  'equal-priors': 'the same here, because the priors are equal',
+  coincides: 'coincides for this pair; not generally valid (the priors are not equal)',
+};
 
 const describe = (s: Strategy): string =>
   s.axis === null
@@ -38,6 +44,7 @@ export function renderPushPanel(root: HTMLElement): void {
     const viaEigen = hs.traceNorm;
     const viaBloch = weightedBlochNorm(pair.r0, pair.r1, p0);
     const dropped = 0.5 + traceNorm(weightedDifference(1, hs.rho0, 1, hs.rho1)) / 4;
+    const droppedKind = droppedPriorsVerdict(p0, dropped, hs.success);
     const res = playRounds(pair, strategy, ROUNDS, DEFAULT_RNG);
     const rows: CheckRow[] = [
       { key: 'two-routes', ok: Math.abs(viaEigen - viaBloch) <= 1e-12, enforced: true, text: `‖p0ρ0 − p1ρ1‖₁ two ways agree to 1e-12: eigenvalues ${num(viaEigen, 12)}, max(|p0 − p1|, |p0·r0 − p1·r1|) ${num(viaBloch, 12)}` },
@@ -54,17 +61,17 @@ export function renderPushPanel(root: HTMLElement): void {
         h('dt', {}, 'Eigenvalues of p0ρ0 − p1ρ1'), h('dd', { 'data-field': 'eigenvalues' }, `${num(lp, 6)} and ${num(lm, 6)}`),
         h('dt', {}, '‖p0ρ0 − p1ρ1‖₁'), h('dd', { 'data-field': 'tn' }, num(viaEigen, 12)),
         h('dt', {}, 'The ceiling ½ + ½‖p0ρ0 − p1ρ1‖₁'), h('dd', { 'data-field': 'ceiling' }, prob(hs.success, 6)),
-        h('dt', {}, 'If you dropped the priors: ½ + ¼‖ρ0 − ρ1‖₁'), h('dd', { 'data-field': 'dropped' }, `${prob(dropped, 6)}${Math.abs(dropped - hs.success) > 1e-9 ? ' — wrong for these priors' : ' — the same here, because the priors are equal'}`),
+        h('dt', {}, 'If you dropped the priors: ½ + ¼‖ρ0 − ρ1‖₁'), h('dd', { 'data-field': 'dropped', 'data-dropped': droppedKind }, `${prob(dropped, 6)} — ${DROPPED_TEXT[droppedKind]}`),
         h('dt', {}, 'Strategy played'), h('dd', { 'data-field': 'strategy' }, describe(strategy)),
         h('dt', {}, 'Its exact success'), h('dd', { 'data-field': 'theory' }, prob(theory, 6)),
         h('dt', {}, `Measured over ${ROUNDS.toLocaleString('en-US')} rounds`), h('dd', { 'data-field': 'rate' }, `${res.wins} right, ${prob(res.rate)}`),
       ),
       runningChart(res.checkpoints, { id: 'pu-chart', ceiling: hs.success, theory, ceilingLabel: 'the ceiling', what: c.label, bandLabel: '99.9% Wilson band' }),
       checkList('pu-checks', rows, 'This case’s checks'),
-      ok ? verdict('pass', `AGREES — ${ROUNDS.toLocaleString('en-US')} rounds land where the formula says, at or under the ceiling.`) : verdict('alarm', 'A CHECK FAILED — see the list above. A band miss happens about once in a thousand runs; run again.'),
+      ok ? verdict('pass', `AGREES — ${ROUNDS.toLocaleString('en-US')} rounds land where the formula says, at or under the ceiling.`) : verdict('alarm', 'A CHECK FAILED — see the list above. A nominal 99.9% interval misses about once in a thousand runs at a single look, and more often over repeated runs; run again.'),
       rawData('pu-raw', 'This case as data', {
         case: which.value, r0: pair.r0, r1: pair.r1, p0, difference: hs.difference.map((row) => row.flatMap((z) => [z.re, z.im])),
-        eigenvalues: [lp, lm], traceNormEigen: viaEigen, traceNormBloch: viaBloch, ceiling: hs.success, droppedPriors: dropped,
+        eigenvalues: [lp, lm], traceNormEigen: viaEigen, traceNormBloch: viaBloch, ceiling: hs.success, droppedPriors: dropped, droppedKind,
         strategy, theory, rounds: ROUNDS, wins: res.wins, counts: res.counts, bandZ: 3.2905267314919255, lo: res.lo, hi: res.hi,
       }),
     );

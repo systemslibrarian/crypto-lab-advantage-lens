@@ -28,6 +28,7 @@ from labkit.game import (  # noqa: E402
     GameError,
     born_plus,
     density,
+    parse_axis,
 )
 
 WORKED = (ROOT / "solutions" / "worked.py").read_text(encoding="utf-8")
@@ -192,6 +193,43 @@ class KitTests(unittest.TestCase):
             done.measure([0, 0, 1])
         with self.assertRaisesRegex(GameError, "Unknown construction"):
             DistinguishGame("three-states", tape(0.2, 0.2))
+
+    def test_a2_extreme_axes_are_scaled_first_as_on_the_page(self):
+        # Review A2: three coordinates near 1.8e308 once gave length inf and the axis [0, 0, 0].
+        big = sys.float_info.max
+        r3, r2 = 1 / math.sqrt(3), math.sqrt(0.5)
+        cases = [
+            ([big, big, big], [r3, r3, r3]),
+            ([big, -big, 0], [r2, -r2, 0]),
+            ([-big, 0, 0], [-1, 0, 0]),
+            ([5e-324, 0, 0], [1, 0, 0]),
+            ([0, -5e-324, 5e-324], [0, -r2, r2]),
+            ([1e-200, 1e-200, 1e-200], [r3, r3, r3]),  # x * x underflows to 0.0 without scaling
+            ([1e-13, 0, 0], [1, 0, 0]),
+            ([10 ** 300, 0, 0], [1, 0, 0]),
+            ([0, 0, 5], [0, 0, 1]),
+            ([3, 4, 0], [0.6, 0.8, 0]),
+            ([1, 2, 2], [1 / 3, 2 / 3, 2 / 3]),
+        ]
+        for value, want in cases:
+            axis = parse_axis(value)
+            self.assertIsNotNone(axis, repr(value))
+            self.assertLess(abs(math.sqrt(sum(x * x for x in axis)) - 1), 1e-12, repr(value))
+            for got, expected in zip(axis, want):
+                self.assertAlmostEqual(got, expected, places=14, msg=repr(value))
+        # Through the game: state 0 of mixed-pair along [big, big, big] gives +1 with probability 0.6732...
+        for u, outcome in ((0.6, 1), (0.673, 1), (0.674, -1)):
+            self.assertEqual(DistinguishGame("mixed-pair", tape(0.2, u)).measure([big, big, big]), outcome, u)
+
+    def test_a2_zero_nan_infinite_and_oversized_axes_fail_closed(self):
+        big = sys.float_info.max
+        for bad in ([0, 0, 0], [-0.0, 0, -0.0], [float("nan"), 0, 0], [float("inf"), 0, 0], [float("-inf"), 1, 1], [big, float("inf"), 0], [10 ** 400, 0, 0], [True, 0, 0]):
+            self.assertIsNone(parse_axis(bad), repr(bad))
+            g = DistinguishGame("pure-pair", tape(0.2, 0.2))
+            with self.assertRaisesRegex(GameError, re.escape(MEASURE_MESSAGE), msg=repr(bad)):
+                g.measure(bad)
+            with self.assertRaisesRegex(GameError, re.escape(MEASURE_MESSAGE)):
+                g.finish(0)
 
     def test_the_hidden_bit_follows_the_prior(self):
         self.assertEqual(DistinguishGame("tilted-prior", tape(0.749, 0.5))._bit, 0)

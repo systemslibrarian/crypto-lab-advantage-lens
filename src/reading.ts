@@ -84,7 +84,7 @@ export const EXHIBIT_NOTES = {
   'panel-matters': [
     { paper: GM, why: 'The indistinguishability definition this exhibit generalises: semantic security asks that no efficient adversary tell two encryptions apart with more than negligible advantage.' },
     { paper: FVDG, why: 'Four measures of how distinguishable two quantum states are, from a cryptographer’s point of view: the probability of error, which the trace norm gives exactly, and the fidelity, which multiplies over copies, with inequalities linking them.' },
-    { paper: AUDENAERT, why: 'With many copies the error probability falls exponentially, at a rate given by the quantum Chernoff bound — the reason a one-copy ceiling says nothing about an adversary holding many copies.' },
+    { paper: AUDENAERT, why: 'With many copies of two distinct states the error probability falls exponentially, at a rate given by the quantum Chernoff bound — the reason the one-copy numerical ceiling does not bound the many-copy experiment.' },
   ],
   challenge: [
     { paper: WATROUS, why: 'The theorem every exercise’s prediction comes from, with the projective measurement that achieves it.' },

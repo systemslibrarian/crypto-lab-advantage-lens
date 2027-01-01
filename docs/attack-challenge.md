@@ -62,10 +62,15 @@ separate-process runner.
 - A broken rule ends the run and is never counted as a loss.
 - With unequal priors the signed advantage 2 × success − 1 includes what the
   prior alone gives: in `prior-wins`, always answering 0 earns 0.8 of it.
-- No program beats the best-success column. A measured rate slightly above it
-  is sampling noise; its Wilson interval will reach down to the value.
+- No program beats the best-success column in probability. A measured rate
+  slightly above it is sampling noise, and its Wilson interval usually reaches
+  down to the value — usually, not always: the interval is a nominal 95%
+  interval for one run, so over many runs an occasional miss is expected by
+  chance.
 - These results concern one copy. Exhibit 05 shows 25 copies beating the
-  one-copy ceiling: the bound limits a game, not an adversary in general.
+  one-copy ceiling: the one-copy numerical ceiling does not bound the many-copy
+  experiment. The theorem still applies to the 25-copy state, with its own
+  higher ceiling, and identical states stay at ½ however many copies there are.
 
 ## Further reading
 
