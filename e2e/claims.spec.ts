@@ -206,10 +206,9 @@ test.describe('displayed claims', () => {
       let best = -1;
       for (let i = 0; i < 7200; i++) {
         const n = disc(i / 20);
-        const s = 0.5 * born(r0, n) + 0.5 * (1 - born(r1, n));
-        expect(s).toBeLessThanOrEqual(d.ceiling + 1e-12);
-        best = Math.max(best, s);
+        best = Math.max(best, 0.5 * born(r0, n) + 0.5 * (1 - born(r1, n)));
       }
+      expect(best).toBeLessThanOrEqual(d.ceiling + 1e-12);
       expect(d.ceiling - best).toBeLessThan(1e-6);
       expect(Math.abs(d.sweep.max - best)).toBeLessThan(1e-6);
       const checks = await page.locator('#rv-checks [data-check]').evaluateAll((n) => n.map((e) => (e as HTMLElement).dataset.ok));
